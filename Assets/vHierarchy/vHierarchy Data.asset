@@ -21,6 +21,7 @@ MonoBehaviour:
     - d55aa66b2468242469da90cd6d0b25bd
     - 8b12a5fae2258534186dbe4aca063629
     - cb695d0be97785e44af03e2663bd4675
+    - dd8b85ff52848154fab4b76f3e5f5ff3
     values:
     - goDatas_byGlobalId:
         keys:
@@ -259,6 +260,9 @@ MonoBehaviour:
           iconNameOrGuid: 
         - colorIndex: 1
           iconNameOrGuid: 
+    - goDatas_byGlobalId:
+        keys: []
+        values: []
     - goDatas_byGlobalId:
         keys: []
         values: []
