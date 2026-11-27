@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using RTLTMPro;
 using TMPro;
 using UnityEngine;
@@ -24,7 +25,6 @@ public class DataPopup : MonoBehaviour
     bool scaleCaptured;
     Coroutine reveal;
     TourPoint active;
-    bool[] revealed;
 
     void Awake()
     {
@@ -43,55 +43,54 @@ public class DataPopup : MonoBehaviour
             oldCanvas.gameObject.SetActive(false);
 
         active = point;
-        revealed = point.callouts != null ? new bool[point.callouts.Length] : null;
         shown = true;
-        RevealPassedTargets();
+        RevealInOrder();
     }
 
-    void Update()
-    {
-        if (!shown || active == null) return;
-        RevealPassedTargets();
-    }
+    const float Step = 0.55f;
 
-    void RevealPassedTargets()
+    void RevealInOrder()
     {
         var font = titleText != null ? titleText.font : TMP_Settings.defaultFontAsset;
         var items = active.callouts;
+        var cam = Camera.main;
         if (items != null && items.Length > 0)
         {
-            var cam = Camera.main;
+            var live = new List<TourCallout>();
             for (int i = 0; i < items.Length; i++)
             {
-                if (revealed != null && revealed[i]) continue;
-                var item = items[i];
-                if (item == null || item.target == null) continue;
-                if (player != null && Vector3.Distance(player.position, item.target.position) > passDistance)
-                    continue;
-
-                Spawn(item.title, item.text, item.target, BestLabel(item.target, cam, i, items.Length, item.labelOffset), font, 0f);
-                if (revealed != null)
-                    revealed[i] = true;
+                if (items[i] == null || items[i].target == null) continue;
+                live.Add(items[i]);
             }
+            var spots = new List<Vector3>(live.Count);
+            for (int i = 0; i < live.Count; i++)
+                spots.Add(NearTarget(live[i].target, cam, i, live.Count, live[i].labelOffset));
+            Separate(spots, cam);
+            for (int i = 0; i < live.Count; i++)
+                Spawn(live[i].title, live[i].text, live[i].target, spots[i], font, i * Step);
             return;
         }
 
-        if (revealed != null && revealed.Length == 1 && revealed[0]) return;
         var parts = active.CalloutParts();
-        var camera = Camera.main;
-        Spawn(active.title, active.description, parts[0], BestLabel(parts[0], camera, 0, parts.Length + 1, Vector3.zero), font, 0f);
+        int count = 1 + (active.rows != null ? active.rows.Length : 0);
+        var places = new List<Vector3>(count);
+        places.Add(NearTarget(parts[0], cam, 0, count, Vector3.zero));
         if (active.rows != null)
         {
             for (int i = 0; i < active.rows.Length; i++)
-            {
-                var part = parts[(i + 1) % parts.Length];
-                Spawn(active.rows[i].key, active.rows[i].value, part, BestLabel(part, camera, i + 1, parts.Length + 1, Vector3.zero), font, 0.1f * (i + 1));
-            }
+                places.Add(NearTarget(parts[(i + 1) % parts.Length], cam, i + 1, count, Vector3.zero));
         }
-        revealed = new[] { true };
+        Separate(places, cam);
+        Spawn(active.title, active.description, parts[0], places[0], font, 0f);
+        if (active.rows == null) return;
+        for (int i = 0; i < active.rows.Length; i++)
+        {
+            var part = parts[(i + 1) % parts.Length];
+            Spawn(active.rows[i].key, active.rows[i].value, part, places[i + 1], font, (i + 1) * Step);
+        }
     }
 
-    public static Vector3 BestLabel(Transform target, Camera cam, int index, int count, Vector3 preferred)
+    static Vector3 NearTarget(Transform target, Camera cam, int index, int count, Vector3 preferred)
     {
         Vector3 origin = target.position;
         Vector3 toEye = cam != null ? cam.transform.position - origin : Vector3.back;
@@ -105,19 +104,50 @@ public class DataPopup : MonoBehaviour
             right = Vector3.right;
         right.Normalize();
 
-        float side = (index - (count - 1) * 0.5f) * 1.2f;
-        if (preferred.sqrMagnitude > 0.05f && Mathf.Abs(Vector3.Dot(preferred, right)) > 0.2f)
-            side = Mathf.Sign(Vector3.Dot(preferred, right)) * Mathf.Max(Mathf.Abs(side), 0.9f);
+        float side = (index - (count - 1) * 0.5f) * 0.28f;
+        if (preferred.sqrMagnitude > 0.05f)
+            side = Mathf.Sign(Vector3.Dot(preferred, right)) * Mathf.Max(Mathf.Abs(side), 0.22f);
 
-        float lift = 0.65f + (index % 3) * 0.32f;
-        return origin + right * side + Vector3.up * lift + toEye * 0.4f;
+        return origin + right * side + Vector3.up * 0.38f + toEye * 0.12f;
+    }
+
+    static void Separate(List<Vector3> spots, Camera cam)
+    {
+        if (cam == null || spots == null || spots.Count < 2) return;
+        Vector3 right = cam.transform.right;
+        Vector3 up = cam.transform.up;
+        const float needX = 0.86f;
+        const float needY = 0.28f;
+        for (int pass = 0; pass < 12; pass++)
+        {
+            bool moved = false;
+            for (int i = 1; i < spots.Count; i++)
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    Vector3 delta = spots[i] - spots[j];
+                    float x = Vector3.Dot(delta, right);
+                    float y = Vector3.Dot(delta, up);
+                    float overlapX = needX - Mathf.Abs(x);
+                    float overlapY = needY - Mathf.Abs(y);
+                    if (overlapX <= 0.001f || overlapY <= 0.001f) continue;
+                    Vector3 push = overlapY <= overlapX
+                        ? up * (y >= 0f ? 1f : -1f) * (overlapY + 0.03f)
+                        : right * (x >= 0f ? 1f : -1f) * (overlapX + 0.03f);
+                    if (Mathf.Abs(x) < 0.001f && Mathf.Abs(y) < 0.001f)
+                        push = up * (overlapY + 0.03f);
+                    spots[i] += push;
+                    moved = true;
+                }
+            }
+            if (!moved) return;
+        }
     }
 
     public void Hide()
     {
         shown = false;
         active = null;
-        revealed = null;
         anchor = null;
         if (reveal != null)
             StopCoroutine(reveal);

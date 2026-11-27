@@ -45,12 +45,18 @@ public class TourPoint : MonoBehaviour
     [Tooltip("Where the shared info panel stands. Defaults to 1.7 m above this point.")]
     public Transform panelAnchor;
 
-    [Tooltip("Optional bends in the guide arrow on the way to this point.")]
+    [Tooltip("Where the floor guide begins. Leave empty and it starts in front of the player.")]
+    public Transform guideStart;
+
+    [Tooltip("Bends between the guide start and this point. No bends is a straight line. One bend curves around that point.")]
     public Transform[] waypoints;
 
     public Vector3 PanelPosition => panelAnchor != null
         ? panelAnchor.position
         : transform.position + Vector3.up * 1.7f;
+
+    static readonly List<Vector3> preview = new List<Vector3>(8);
+    static readonly List<Vector3> curved = new List<Vector3>(64);
 
     public Transform[] CalloutParts()
     {
@@ -82,6 +88,21 @@ public class TourPoint : MonoBehaviour
     void OnValidate()
     {
         reachRadius = Mathf.Max(0.2f, reachRadius);
+        WirePathFromChildren();
+    }
+
+    public void WirePathFromChildren()
+    {
+        var bends = new List<Transform>();
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            var child = transform.GetChild(i);
+            if (child.name == "Guide Start")
+                guideStart = child;
+            else if (child.name.StartsWith("Waypoint"))
+                bends.Add(child);
+        }
+        waypoints = bends.ToArray();
     }
 
     public TourPoint NextPoint()
@@ -104,6 +125,29 @@ public class TourPoint : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Draw(true);
+    }
+
+    void DrawGuide(Vector3 from, Transform[] bends, Vector3 to, bool selected)
+    {
+        Gizmos.color = new Color(0.1f, 0.9f, 1f, selected ? 0.8f : 0.3f);
+        preview.Clear();
+        preview.Add(from);
+        if (bends != null)
+        {
+            foreach (var waypoint in bends)
+            {
+                if (waypoint == null) continue;
+                preview.Add(waypoint.position);
+            }
+        }
+        preview.Add(to);
+        float radius = 0.8f;
+        var arrow = FindObjectOfType<GuideArrow>();
+        if (arrow != null)
+            radius = arrow.curveRadius;
+        GuideArrow.Sample(preview, curved, radius);
+        for (int i = 1; i < curved.Count; i++)
+            Gizmos.DrawLine(curved[i - 1], curved[i]);
     }
 
     void Draw(bool selected)
@@ -131,6 +175,8 @@ public class TourPoint : MonoBehaviour
             Gizmos.DrawSphere(child.position, 0.12f);
             Gizmos.DrawLine(child.position, child.position + Vector3.up * 0.7f);
         }
+        if (guideStart != null)
+            Gizmos.DrawWireSphere(guideStart.position, 0.18f);
         if (waypoints != null)
         {
             foreach (var waypoint in waypoints)
@@ -140,22 +186,12 @@ public class TourPoint : MonoBehaviour
             }
         }
 
+        if (guideStart != null)
+            DrawGuide(guideStart.position, waypoints, transform.position, selected);
+
         var next = NextPoint();
-        if (next != null)
-        {
-            Gizmos.color = new Color(0.1f, 0.9f, 1f, selected ? 0.8f : 0.3f);
-            Vector3 from = transform.position;
-            if (next.waypoints != null)
-            {
-                foreach (var waypoint in next.waypoints)
-                {
-                    if (waypoint == null) continue;
-                    Gizmos.DrawLine(from, waypoint.position);
-                    from = waypoint.position;
-                }
-            }
-            Gizmos.DrawLine(from, next.transform.position);
-        }
+        if (next != null && next.guideStart == null)
+            DrawGuide(transform.position, next.waypoints, next.transform.position, selected);
 
 #if UNITY_EDITOR
         int order = 1;

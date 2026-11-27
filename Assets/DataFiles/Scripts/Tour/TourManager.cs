@@ -59,7 +59,6 @@ public class TourManager : MonoBehaviour
         if (offset.sqrMagnitude > point.reachRadius * point.reachRadius) return;
 
         ShowPopup(point);
-        LookAtPopup(point);
         if (uiSource != null && arriveClip != null)
             uiSource.PlayOneShot(arriveClip);
 
@@ -103,32 +102,9 @@ public class TourManager : MonoBehaviour
         popup.Show(point);
     }
 
-    void LookAtPopup(TourPoint point)
-    {
-        if (player == null) return;
-        var look = player.GetComponent<ArrivalLook>();
-        if (look == null)
-            look = player.gameObject.AddComponent<ArrivalLook>();
-
-        Vector3 focus = point.PanelPosition;
-        float nearest = float.MaxValue;
-        if (point.callouts != null)
-        {
-            foreach (var callout in point.callouts)
-            {
-                if (callout == null || callout.target == null) continue;
-                float distance = (callout.target.position - player.position).sqrMagnitude;
-                if (distance >= nearest) continue;
-                nearest = distance;
-                focus = callout.target.position + Vector3.up * 0.55f;
-            }
-        }
-        look.LookAt(focus);
-    }
-
     void PointArrowAt(TourPoint point)
     {
-        if (arrow == null) return;
+        if (arrow == null || player == null) return;
         arrow.Show(player, point.transform, point.waypoints);
     }
 }

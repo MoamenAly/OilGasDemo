@@ -1,7 +1,7 @@
 using StarterAssets;
 using UnityEngine;
 
-// Releases the mouse and pauses camera look while a world-space panel is open.
+// Pauses camera look while a world-space panel is open. The mouse stays unlocked.
 public static class PlayerUIMode
 {
     public static void SetGameplayInput(bool enabled)
@@ -9,7 +9,7 @@ public static class PlayerUIMode
         var inputs = Object.FindObjectOfType<StarterAssetsInputs>();
         if (inputs != null)
         {
-            inputs.cursorLocked = enabled;
+            inputs.cursorLocked = false;
             inputs.cursorInputForLook = enabled;
             if (!enabled)
             {
@@ -18,9 +18,8 @@ public static class PlayerUIMode
             }
         }
 
-        Cursor.lockState = enabled ? CursorLockMode.Locked : CursorLockMode.None;
-        Cursor.visible = !enabled;
-        if (!enabled)
-            HandCursor.Apply();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        HandCursor.Apply();
     }
 }

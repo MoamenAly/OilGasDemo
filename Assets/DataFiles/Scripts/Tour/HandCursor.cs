@@ -46,7 +46,7 @@ public class HandCursor : MonoBehaviour
 #endif
         if (source == null) return;
 
-        const int size = 48;
+        const int size = 64;
         var temporary = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         Graphics.Blit(source, temporary);
         var previous = RenderTexture.active;

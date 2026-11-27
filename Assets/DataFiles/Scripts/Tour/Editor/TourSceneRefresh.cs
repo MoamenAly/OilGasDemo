@@ -10,10 +10,22 @@ using UnityEngine.UI;
 [InitializeOnLoad]
 static class TourSceneRefresh
 {
-    const int Version = 3;
-    const string UndoName = "Update Demo_Fps tour UI";
+    const int Version = 4;
+    const string UndoName = "Update Demo_Fps tour hierarchy";
 
     static int tries;
+    static bool force;
+
+    [MenuItem("Tools/SimulXR/Update Tour Hierarchy")]
+    public static void MenuUpdate()
+    {
+        force = true;
+        bool ok = Apply();
+        force = false;
+        EditorUtility.DisplayDialog("SimulXR",
+            ok ? "Tour objects in the Hierarchy were updated. Edit GuideArrow, and move Waypoint children on each stop." : "Open Demo_Fps first.",
+            "OK");
+    }
 
     static TourSceneRefresh()
     {
@@ -52,7 +64,7 @@ static class TourSceneRefresh
         if (welcome == null) return false;
 
         var stamp = welcome.GetComponent<TourSceneStamp>();
-        if (stamp != null && stamp.version >= Version)
+        if (!force && stamp != null && stamp.version >= Version)
             return true;
 
         if (stamp == null || stamp.version < 1)
@@ -62,6 +74,9 @@ static class TourSceneRefresh
         {
             EnsureParts(point);
             SeedCallouts(point);
+            Undo.RecordObject(point, UndoName);
+            point.WirePathFromChildren();
+            EditorUtility.SetDirty(point);
         }
 
         var manager = Object.FindObjectOfType<TourManager>();
@@ -88,8 +103,37 @@ static class TourSceneRefresh
         EditorUtility.SetDirty(welcome);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        Debug.Log("SimulXR updated Demo_Fps: project cursor, and a popup list on each stop.");
+        Debug.Log("SimulXR updated Demo_Fps tour objects in the Hierarchy.");
         return true;
+    }
+
+    static void UpdateArrow()
+    {
+        var arrow = Object.FindObjectOfType<GuideArrow>();
+        if (arrow == null) return;
+
+        Undo.RecordObject(arrow, UndoName);
+        arrow.width = 0.13f;
+        arrow.groundOffset = 0.1f;
+        arrow.flowSpeed = 1.6f;
+        arrow.curveRadius = 0.8f;
+        arrow.color = new Color(0.1f, 0.88f, 0.98f, 0.95f);
+        arrow.ApplyStyle();
+        EditorUtility.SetDirty(arrow);
+
+        if (arrow.path != null)
+        {
+            Undo.RecordObject(arrow.path.gameObject, UndoName);
+            arrow.path.gameObject.SetActive(true);
+            arrow.path.gameObject.name = "Path";
+            arrow.path.enabled = false;
+        }
+        if (arrow.arrowHead != null)
+        {
+            Undo.RecordObject(arrow.arrowHead.gameObject, UndoName);
+            arrow.arrowHead.gameObject.name = "ArrowHead";
+            arrow.arrowHead.gameObject.SetActive(true);
+        }
     }
 
     static void BuildWelcome(WelcomePanel welcome)
@@ -141,18 +185,15 @@ static class TourSceneRefresh
             manager.popup = popup;
         }
 
-        var arrow = Object.FindObjectOfType<GuideArrow>();
-        if (arrow != null)
-        {
-            if (arrow.path != null)
-                arrow.path.gameObject.SetActive(false);
-            if (arrow.arrowHead != null)
-                arrow.arrowHead.gameObject.SetActive(false);
-        }
+        UpdateArrow();
 
-        var player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null && player.GetComponent<ArrivalLook>() == null)
-            Undo.AddComponent<ArrivalLook>(player);
+        var look = Object.FindObjectOfType<ArrivalLook>();
+        if (look != null)
+        {
+            Undo.RecordObject(look, UndoName);
+            look.enabled = false;
+            EditorUtility.SetDirty(look);
+        }
 
     }
 

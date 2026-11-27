@@ -20,7 +20,6 @@ public class PartCallout : MonoBehaviour
     Vector3 fullScale;
     float age;
     bool built;
-    readonly Vector3[] corners = new Vector3[4];
 
     static Material lineMaterial;
     static Sprite rounded;
@@ -47,13 +46,33 @@ public class PartCallout : MonoBehaviour
             canvasRect.localScale = fullScale * Mathf.Lerp(0.86f, 1f, labelK);
 
         Vector3 start = part != null ? part.position : transform.position;
-        Vector3 end = ClosestCorner(start);
-        Vector3 drawn = Vector3.Lerp(start, end, lineK);
+        Vector3 end = EdgeMiddle(start);
+        Vector3 knee = Vector3.Lerp(start, end, 0.5f);
+
+        float legA = Vector3.Distance(start, knee);
+        float legB = Vector3.Distance(knee, end);
+        float drawn = (legA + legB) * lineK;
+        Vector3 mid;
+        Vector3 tip;
+        if (drawn <= legA || legB < 0.0001f)
+        {
+            float t = legA < 0.0001f ? 1f : Mathf.Clamp01(drawn / legA);
+            mid = Vector3.Lerp(start, knee, t);
+            tip = mid;
+        }
+        else
+        {
+            mid = knee;
+            tip = Vector3.Lerp(knee, end, Mathf.Clamp01((drawn - legA) / legB));
+        }
+
         if (line != null)
         {
+            line.positionCount = 3;
             line.SetPosition(0, start);
-            line.SetPosition(1, drawn);
-            line.widthMultiplier = Hairline(cam, start, drawn);
+            line.SetPosition(1, mid);
+            line.SetPosition(2, tip);
+            line.widthMultiplier = Hairline(cam, start, tip);
         }
         if (dot != null)
         {
@@ -69,24 +88,22 @@ public class PartCallout : MonoBehaviour
         if (cam == null) return 0.004f;
         float distance = Vector3.Distance(cam.transform.position, (start + end) * 0.5f);
         distance = Mathf.Max(0.4f, distance);
-        float world = 1.25f * distance * 2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height);
-        return Mathf.Clamp(world, 0.0015f, 0.012f);
+        float world = 1f * distance * 2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height);
+        return Mathf.Clamp(world, 0.001f, 0.006f);
     }
 
-    Vector3 ClosestCorner(Vector3 from)
+    Vector3 EdgeMiddle(Vector3 from)
     {
         if (canvasRect == null) return transform.position;
-        canvasRect.GetWorldCorners(corners);
-        Vector3 best = corners[0];
-        float bestDistance = (corners[0] - from).sqrMagnitude;
-        for (int i = 1; i < corners.Length; i++)
-        {
-            float distance = (corners[i] - from).sqrMagnitude;
-            if (distance >= bestDistance) continue;
-            bestDistance = distance;
-            best = corners[i];
-        }
-        return best;
+        Rect rect = canvasRect.rect;
+        Vector3 left = canvasRect.TransformPoint(new Vector3(rect.xMin, rect.center.y, 0f));
+        Vector3 right = canvasRect.TransformPoint(new Vector3(rect.xMax, rect.center.y, 0f));
+        Vector3 bottom = canvasRect.TransformPoint(new Vector3(rect.center.x, rect.yMin, 0f));
+
+        Vector3 local = canvasRect.InverseTransformPoint(from);
+        if (local.y < -Mathf.Abs(local.x) * 0.35f)
+            return bottom;
+        return local.x >= 0f ? right : left;
     }
 
     void OnDestroy()
@@ -103,8 +120,9 @@ public class PartCallout : MonoBehaviour
         var canvasObject = new GameObject("Canvas");
         canvasObject.transform.SetParent(transform, false);
         canvasRect = canvasObject.AddComponent<RectTransform>();
-        canvasRect.sizeDelta = string.IsNullOrEmpty(detail) ? new Vector2(250f, 58f) : new Vector2(360f, 92f);
-        fullScale = Vector3.one * 0.00215f;
+        float textWidth = Mathf.Clamp((string.IsNullOrEmpty(title) ? 8 : title.Length) * 15f + 48f, 160f, 460f);
+        canvasRect.sizeDelta = string.IsNullOrEmpty(detail) ? new Vector2(textWidth, 46f) : new Vector2(Mathf.Max(textWidth, 260f), 78f);
+        fullScale = Vector3.one * 0.00235f;
         canvasRect.localScale = fullScale;
 
         var canvas = canvasObject.AddComponent<Canvas>();
@@ -132,23 +150,23 @@ public class PartCallout : MonoBehaviour
         var image = background.AddComponent<Image>();
         image.sprite = Rounded();
         image.type = Image.Type.Sliced;
-        image.color = new Color(0.84f, 0.88f, 0.9f, 0.94f);
+        image.color = new Color(0.06f, 0.07f, 0.08f, 0.94f);
         image.raycastTarget = false;
 
-        AddLabel(background.transform, "Title", title, 20f, FontStyles.Bold, new Color(0.1f, 0.12f, 0.14f, 1f), string.IsNullOrEmpty(detail) ? 42f : 34f);
+        AddLabel(background.transform, "Title", title, 22f, FontStyles.Bold, Color.white, string.IsNullOrEmpty(detail) ? 36f : 30f);
         if (!string.IsNullOrEmpty(detail))
-            AddLabel(background.transform, "Detail", detail, 14f, FontStyles.Normal, new Color(0.28f, 0.33f, 0.37f, 1f), 36f);
+            AddLabel(background.transform, "Detail", detail, 13f, FontStyles.Normal, new Color(0.82f, 0.86f, 0.9f, 1f), 28f);
 
         var layout = background.AddComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(14, 14, 8, 8);
-        layout.spacing = 2f;
-        layout.childAlignment = TextAnchor.MiddleLeft;
+        layout.padding = new RectOffset(16, 16, 6, 6);
+        layout.spacing = 0f;
+        layout.childAlignment = TextAnchor.MiddleCenter;
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = true;
         layout.childForceExpandHeight = false;
 
-        line = AddLine(new Color(0.95f, 0.97f, 0.98f, 1f), 0.002f);
+        line = AddLine(Color.white, 0.002f);
         dot = GameObject.CreatePrimitive(PrimitiveType.Sphere).transform;
         var collider = dot.GetComponent<Collider>();
         if (collider != null)
@@ -166,7 +184,7 @@ public class PartCallout : MonoBehaviour
     {
         if (rounded != null) return rounded;
         const int size = 64;
-        const int radius = 12;
+        const int radius = 6;
         var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
         tex.wrapMode = TextureWrapMode.Clamp;
         tex.filterMode = FilterMode.Bilinear;
@@ -205,7 +223,7 @@ public class PartCallout : MonoBehaviour
         text.fontSize = size;
         text.fontStyle = style;
         text.color = color;
-        text.alignment = TextAlignmentOptions.Left;
+        text.alignment = TextAlignmentOptions.Center;
         text.enableWordWrapping = true;
         text.overflowMode = TextOverflowModes.Overflow;
         text.raycastTarget = false;
@@ -229,7 +247,7 @@ public class PartCallout : MonoBehaviour
         var renderer = gameObject.AddComponent<LineRenderer>();
         renderer.sharedMaterial = lineMaterial;
         renderer.useWorldSpace = true;
-        renderer.positionCount = 2;
+        renderer.positionCount = 3;
         renderer.widthMultiplier = width;
         renderer.numCapVertices = 2;
         renderer.alignment = LineAlignment.View;

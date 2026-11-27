@@ -431,13 +431,13 @@ public static class DemoFpsTourBuilder
         var arrow = root.AddComponent<GuideArrow>();
         arrow.arrowMaterial = material;
         arrow.color = Cyan;
-        arrow.width = 0.045f;
-        arrow.flowSpeed = 1.4f;
-        arrow.groundOffset = 0.08f;
+        arrow.width = 0.13f;
+        arrow.flowSpeed = 1.6f;
+        arrow.groundOffset = 0.1f;
         arrow.ringRadius = 0.85f;
 
         var pathObject = CreateObject("Path", root.transform);
-        arrow.path = AddLine(pathObject, material, 0.045f, true);
+        arrow.path = AddLine(pathObject, material, 0.13f, true);
         arrow.path.positionCount = 2;
         arrow.path.SetPosition(0, points[0].transform.position + Vector3.up * 0.08f);
         arrow.path.SetPosition(1, points[1].transform.position + Vector3.up * 0.08f);
@@ -454,8 +454,8 @@ public static class DemoFpsTourBuilder
         var marker = CreateMeshObject("Marker", root.transform, mesh, material, 0.7f);
         marker.transform.position = points[0].transform.position + Vector3.up * 1.35f;
         arrow.marker = marker.transform;
-        arrow.path.gameObject.SetActive(false);
-        arrow.arrowHead.gameObject.SetActive(false);
+        arrow.path.gameObject.SetActive(true);
+        arrow.arrowHead.gameObject.SetActive(true);
 
         arrow.ApplyStyle();
         return arrow;
