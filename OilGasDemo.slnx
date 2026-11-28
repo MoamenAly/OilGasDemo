@@ -1,0 +1,18 @@
+﻿<Solution>
+  <Project Path="Dreamteck.Splines.csproj" />
+  <Project Path="Dreamteck.Splines.Editor.csproj" />
+  <Project Path="BrunoMikoski.AnimationSequencer.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Dreamteck.Utilities.Editor.csproj" />
+  <Project Path="BrunoMikoski.AnimationSequencer.Editor.csproj" />
+  <Project Path="RTLTMPro.csproj" />
+  <Project Path="DOTween.Modules.csproj" />
+  <Project Path="Dreamteck.Utilities.csproj" />
+  <Project Path="RTLTMPro-Tests.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Unity.StarterAssets.Editor.csproj" />
+  <Project Path="Unity.StarterAssets.csproj" />
+  <Project Path="RTLTMPro-Editor.csproj" />
+  <Project Path="Sirenix.OdinInspector.Modules.UnityMathematics.csproj" />
+  <Project Path="URPWizard.csproj" />
+</Solution>

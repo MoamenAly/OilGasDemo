@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: hand_female
-  m_Shader: {fileID: 4800000, guid: 9543de86cdbfe774bbba33b02eea7ae9, type: 3}
+  m_Shader: {fileID: 4800000, guid: c4a8e1d27b6f4a0e9c3d5f1a8b7e2d64, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
