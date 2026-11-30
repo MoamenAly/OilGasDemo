@@ -15,7 +15,7 @@ public static class DemoFpsTourSetup
     private const string CameraPrefabPath = "Assets/Starter Assets/Runtime/FirstPersonController/Prefabs/MainCamera.prefab";
     private const string FollowPrefabPath = "Assets/Starter Assets/Runtime/FirstPersonController/Prefabs/PlayerFollowCamera.prefab";
     private const string HandsPrefabPath = "Assets/HandyHands/hand_leftandright_prefab.prefab";
-    private const string LineMaterialPath = "Assets/GuidanceLine/Materials/_LineMaterial.mat";
+    private const string LineMaterialPath = "Assets/DataFiles/Materials/GuideArrow.mat";
     private const string CursorPath = "Assets/DataFiles/UI/cursor.png";
     private const string ClickPath = "Assets/DataFiles/SFX/Clicks/Button Tap.mp3";
     private const string GateClipPath = "Assets/DataFiles/SFX/Slides/Synthesized Whir.mp3";
@@ -25,6 +25,13 @@ public static class DemoFpsTourSetup
     [MenuItem("Tools/Setup Demo FPS Tour")]
     public static void Setup()
     {
+        if (!EditorUtility.DisplayDialog(
+                "Rebuild the tour?",
+                "This deletes TourRoot, with its parts and tooltips, plus the player, cameras, subtitles and guide arrow, and rebuilds them with placeholders.",
+                "Rebuild",
+                "Cancel"))
+            return;
+
         Scene active = EditorSceneManager.GetActiveScene();
         if (active.path != ScenePath)
         {
@@ -258,15 +265,11 @@ public static class DemoFpsTourSetup
     private static GameObject CreateGuidanceLine()
     {
         GameObject lineObject = new GameObject("TourGuidanceLine");
-        LineRenderer line = lineObject.AddComponent<LineRenderer>();
-        line.positionCount = 0;
-        line.useWorldSpace = true;
-        line.widthMultiplier = 0.08f;
-        line.numCornerVertices = 4;
-        line.numCapVertices = 4;
+        lineObject.AddComponent<MeshFilter>();
+        MeshRenderer line = lineObject.AddComponent<MeshRenderer>();
         line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         line.receiveShadows = false;
-        line.material = AssetDatabase.LoadAssetAtPath<Material>(LineMaterialPath);
+        line.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(LineMaterialPath);
         lineObject.AddComponent<TourGuideLine>();
         return lineObject;
     }
@@ -342,17 +345,18 @@ public static class DemoFpsTourSetup
         part.FindPropertyRelative("partName").stringValue = partName;
         part.FindPropertyRelative("target").objectReferenceValue = target;
         part.FindPropertyRelative("reachDistance").floatValue = 3f;
-        SerializedProperty tooltips = part.FindPropertyRelative("tooltips");
-        tooltips.arraySize = 2;
-        WriteTooltip(tooltips.GetArrayElementAtIndex(0), firstLine);
-        WriteTooltip(tooltips.GetArrayElementAtIndex(1), secondLine);
+        part.FindPropertyRelative("tooltips").arraySize = 0;
+        SerializedProperty subtitles = part.FindPropertyRelative("subtitles");
+        subtitles.arraySize = 2;
+        WriteSubtitle(subtitles.GetArrayElementAtIndex(0), firstLine);
+        WriteSubtitle(subtitles.GetArrayElementAtIndex(1), secondLine);
     }
 
-    private static void WriteTooltip(SerializedProperty tooltip, string text)
+    private static void WriteSubtitle(SerializedProperty subtitle, string text)
     {
-        tooltip.FindPropertyRelative("text").stringValue = text;
-        tooltip.FindPropertyRelative("narration").objectReferenceValue = null;
-        tooltip.FindPropertyRelative("delay").floatValue = 1.5f;
+        subtitle.FindPropertyRelative("text").stringValue = text;
+        subtitle.FindPropertyRelative("narration").objectReferenceValue = null;
+        subtitle.FindPropertyRelative("extraDelay").floatValue = 0.5f;
     }
 
     private static void AssignClip(Component component, string propertyName, string path)

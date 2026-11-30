@@ -1,64 +1,61 @@
 using System.Collections;
 using System.Collections.Generic;
 using RTLTMPro;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 /// <summary>
-/// Welcome, sliding gate, then a guide line to each part and tooltips shown one by one.
+/// Runs the tour: welcome, sliding gate, then for each part a guide arrow, narrated subtitles and tooltips one by one.
 /// </summary>
 public class TourDirector : MonoBehaviour
 {
-    private enum TourState
+    public enum TourState
     {
         Welcome,
         Gate,
         Guide,
+        Subtitles,
         Tooltips,
         Done
     }
 
-    [FoldoutGroup("References")]
     [SerializeField] private WelcomeGate welcome;
-    [FoldoutGroup("References")]
     [SerializeField] private SlidingGate gate;
-    [FoldoutGroup("References")]
     [SerializeField] private PlayerLocomotionLock locomotion;
-    [FoldoutGroup("References")]
     [SerializeField] private Transform player;
-    [FoldoutGroup("References")]
     [SerializeField] private TourGuideLine guidance;
-    [FoldoutGroup("References")]
     [FormerlySerializedAs("subtitle")]
     [SerializeField] private RTLTextMeshPro subtitleLabel;
-    [FoldoutGroup("References")]
+    [SerializeField] private CanvasGroup subtitleGroup;
     [SerializeField] private AudioSource narrationSource;
+
+    [Tooltip("Reading speed for subtitles that have no narration clip.")]
+    [SerializeField, Min(1f)] private float charactersPerSecond = 16f;
+    [SerializeField, Min(0.1f)] private float minimumSubtitleTime = 2.5f;
+    [SerializeField, Min(0.01f)] private float subtitleFade = 0.3f;
 
     [SerializeField] private List<TourPart> parts = new List<TourPart>();
 
-    [LabelText("Preview Part")]
-    [SerializeField] private int previewPartIndex;
-
-    private TourState state = TourState.Welcome;
     private int partIndex;
-    private int tooltipIndex;
-    private Coroutine tooltipRoutine;
     private bool skipRequested;
+
+    public TourState State { get; private set; } = TourState.Welcome;
+    public IReadOnlyList<TourPart> Parts => parts;
+    public Transform Player => player;
+    public TourGuideLine Guidance => guidance;
 
     private void Awake()
     {
         if (welcome != null)
             welcome.Entered += OnWelcomeEntered;
+
+        if (subtitleGroup == null && subtitleLabel != null)
+            subtitleGroup = subtitleLabel.GetComponentInParent<CanvasGroup>();
     }
 
     private void Start()
     {
-        if (!Application.isPlaying)
-            return;
-
-        if (subtitleLabel != null)
-            subtitleLabel.text = string.Empty;
+        ClearSubtitle();
         if (guidance != null)
             guidance.Hide();
         if (locomotion != null)
@@ -73,21 +70,18 @@ public class TourDirector : MonoBehaviour
 
     private void Update()
     {
-        if (!Application.isPlaying)
-            return;
-
-        if (state == TourState.Guide)
+        if (State == TourState.Guide)
             TryArrive();
-        else if (state == TourState.Tooltips && SkipPressed())
+        else if ((State == TourState.Subtitles || State == TourState.Tooltips) && SkipPressed())
             skipRequested = true;
     }
 
     private void OnWelcomeEntered()
     {
-        if (state != TourState.Welcome)
+        if (State != TourState.Welcome)
             return;
 
-        state = TourState.Gate;
+        State = TourState.Gate;
         if (locomotion != null)
             locomotion.SetLocked(true);
 
@@ -109,84 +103,135 @@ public class TourDirector : MonoBehaviour
 
     private void BeginGuide()
     {
-        if (parts == null || partIndex >= parts.Count)
+        while (partIndex < parts.Count && (parts[partIndex] == null || parts[partIndex].target == null))
         {
-            state = TourState.Done;
-            if (subtitleLabel != null)
-                subtitleLabel.text = string.Empty;
+            Debug.LogWarning("Tour part " + (partIndex + 1) + " has no target, so it was skipped.", this);
+            partIndex++;
+        }
+
+        if (player == null || partIndex >= parts.Count)
+        {
+            State = TourState.Done;
+            ClearSubtitle();
             if (guidance != null)
                 guidance.Hide();
             return;
         }
 
+        if (partIndex > 0)
+            HideTooltips(parts[partIndex - 1]);
+
         TourPart part = parts[partIndex];
-        state = TourState.Guide;
-        if (guidance != null && player != null && part != null && part.target != null)
-            guidance.Show(player, part.target);
+        State = TourState.Guide;
+        if (guidance != null)
+            guidance.Show(player, part.target, part.pathPoints);
     }
 
     private void TryArrive()
     {
         TourPart part = parts[partIndex];
-        if (part == null || player == null || part.target == null)
-            return;
-
-        float reach = Mathf.Max(0.1f, part.reachDistance);
-        if (Vector3.Distance(player.position, part.target.position) > reach)
+        Vector3 offset = part.target.position - player.position;
+        offset.y = 0f;
+        if (offset.magnitude > Mathf.Max(0.1f, part.reachDistance))
             return;
 
         if (guidance != null)
             guidance.Hide();
 
-        tooltipIndex = 0;
-        state = TourState.Tooltips;
-        PlayTooltip();
+        StartCoroutine(PlayPart(part));
     }
 
-    private void PlayTooltip()
+    private IEnumerator PlayPart(TourPart part)
     {
-        TourPart part = parts[partIndex];
-        if (part == null || part.tooltips == null || tooltipIndex >= part.tooltips.Count)
+        State = TourState.Subtitles;
+        foreach (TourSubtitle subtitle in part.subtitles)
         {
-            partIndex++;
-            if (subtitleLabel != null)
-                subtitleLabel.text = string.Empty;
-            BeginGuide();
-            return;
+            if (subtitle != null)
+                yield return PlaySubtitle(subtitle);
         }
 
-        if (tooltipRoutine != null)
-            StopCoroutine(tooltipRoutine);
+        yield return FadeSubtitle(0f);
+        ClearSubtitle();
 
-        tooltipRoutine = StartCoroutine(ShowTooltip(part.tooltips[tooltipIndex]));
+        State = TourState.Tooltips;
+        foreach (TourTooltip tooltip in part.tooltips)
+        {
+            if (tooltip == null)
+                continue;
+
+            tooltip.Show();
+            while (tooltip.IsOpening)
+                yield return null;
+
+            yield return Wait(part.tooltipGap);
+        }
+
+        partIndex++;
+        BeginGuide();
     }
 
-    private IEnumerator ShowTooltip(TourTooltip tooltip)
+    private IEnumerator PlaySubtitle(TourSubtitle subtitle)
     {
-        skipRequested = false;
+        string text = subtitle.text ?? string.Empty;
         if (subtitleLabel != null)
-            subtitleLabel.text = tooltip.text ?? string.Empty;
+            subtitleLabel.text = text;
 
+        float duration = Mathf.Max(minimumSubtitleTime, text.Length / charactersPerSecond);
         if (narrationSource != null)
         {
             narrationSource.Stop();
-            if (tooltip.narration != null)
-                narrationSource.PlayOneShot(tooltip.narration);
+            if (subtitle.narration != null)
+            {
+                narrationSource.clip = subtitle.narration;
+                narrationSource.Play();
+                duration = subtitle.narration.length;
+            }
         }
 
-        float wait = Mathf.Max(0f, tooltip.delay);
-        if (tooltip.narration != null)
-            wait = Mathf.Max(wait, tooltip.narration.length);
+        yield return FadeSubtitle(text.Length > 0 ? 1f : 0f);
+        yield return Wait(duration + Mathf.Max(0f, subtitle.extraDelay));
 
-        float elapsed = 0f;
-        while (elapsed < wait && !skipRequested)
+        if (narrationSource != null)
+            narrationSource.Stop();
+    }
+
+    private IEnumerator Wait(float seconds)
+    {
+        skipRequested = false;
+        for (float elapsed = 0f; elapsed < seconds && !skipRequested; elapsed += Time.deltaTime)
+            yield return null;
+    }
+
+    private IEnumerator FadeSubtitle(float alpha)
+    {
+        if (subtitleGroup == null)
+            yield break;
+
+        while (!Mathf.Approximately(subtitleGroup.alpha, alpha))
         {
-            elapsed += Time.deltaTime;
+            subtitleGroup.alpha = Mathf.MoveTowards(subtitleGroup.alpha, alpha, Time.deltaTime / subtitleFade);
             yield return null;
         }
+    }
 
-        tooltipIndex++;
-        PlayTooltip();
+    private void ClearSubtitle()
+    {
+        if (subtitleLabel != null)
+            subtitleLabel.text = string.Empty;
+        if (subtitleGroup != null)
+            subtitleGroup.alpha = 0f;
+    }
+
+    private static void HideTooltips(TourPart part)
+    {
+        if (part == null)
+            return;
+
+        foreach (TourTooltip tooltip in part.tooltips)
+        {
+            if (tooltip != null)
+                tooltip.Hide();
+        }
     }
 
     private static bool SkipPressed()
@@ -195,35 +240,4 @@ public class TourDirector : MonoBehaviour
             || Input.GetKeyDown(KeyCode.Return)
             || Input.GetKeyDown(KeyCode.KeypadEnter);
     }
-
-#if UNITY_EDITOR
-    private void OnEnable()
-    {
-        UnityEditor.EditorApplication.update += EditorPreview;
-    }
-
-    private void OnDisable()
-    {
-        UnityEditor.EditorApplication.update -= EditorPreview;
-    }
-
-    private void EditorPreview()
-    {
-        if (this == null)
-        {
-            UnityEditor.EditorApplication.update -= EditorPreview;
-            return;
-        }
-
-        if (Application.isPlaying || guidance == null || player == null || parts == null || parts.Count == 0)
-            return;
-
-        int index = Mathf.Clamp(previewPartIndex, 0, parts.Count - 1);
-        TourPart part = parts[index];
-        if (part == null || part.target == null)
-            return;
-
-        guidance.Show(player, part.target);
-    }
-#endif
 }

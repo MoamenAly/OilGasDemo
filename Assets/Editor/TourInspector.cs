@@ -4,79 +4,93 @@ using UnityEngine;
 [CustomEditor(typeof(TourDirector))]
 public class TourDirectorEditor : Editor
 {
+    private static readonly string[] References =
+    {
+        "welcome", "gate", "locomotion", "player", "guidance", "subtitleLabel", "subtitleGroup", "narrationSource"
+    };
+
+    private static readonly string[] Timing = { "charactersPerSecond", "minimumSubtitleTime", "subtitleFade" };
+
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
+        DrawGroup("References", References);
+        DrawGroup("Subtitle Timing", Timing);
+        DrawParts(serializedObject.FindProperty("parts"));
+        serializedObject.ApplyModifiedProperties();
+    }
 
-        EditorGUILayout.LabelField("References", EditorStyles.boldLabel);
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("welcome"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("gate"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("locomotion"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("player"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("guidance"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("subtitleLabel"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("narrationSource"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("previewPartIndex"), new GUIContent("Preview Part"));
-
+    private void DrawGroup(string title, string[] names)
+    {
+        EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
+        foreach (string propertyName in names)
+            EditorGUILayout.PropertyField(serializedObject.FindProperty(propertyName));
         EditorGUILayout.Space(6f);
-        TourInspectorUtility.DrawTooltipList(serializedObject.FindProperty("parts"), true);
-        serializedObject.ApplyModifiedProperties();
     }
-}
 
-[CustomEditor(typeof(TourStop))]
-public class TourStopEditor : Editor
-{
-    public override void OnInspectorGUI()
-    {
-        serializedObject.Update();
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("partName"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("reachDistance"));
-        EditorGUILayout.Space(4f);
-        TourInspectorUtility.DrawTooltipEntries(serializedObject.FindProperty("tooltips"));
-        serializedObject.ApplyModifiedProperties();
-    }
-}
-
-public static class TourInspectorUtility
-{
-    public static void DrawTooltipList(SerializedProperty parts, bool includeTarget)
+    private void DrawParts(SerializedProperty parts)
     {
         EditorGUILayout.LabelField("Parts", EditorStyles.boldLabel);
-        int count = Mathf.Max(0, EditorGUILayout.IntField("Part Count", parts.arraySize));
-        if (count != parts.arraySize)
-            parts.arraySize = count;
-
         for (int i = 0; i < parts.arraySize; i++)
         {
             SerializedProperty part = parts.GetArrayElementAtIndex(i);
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("Part " + (i + 1), EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(part.FindPropertyRelative("partName"), new GUIContent("Name"));
-            if (includeTarget)
-                EditorGUILayout.PropertyField(part.FindPropertyRelative("target"), new GUIContent("Target"));
-            EditorGUILayout.PropertyField(part.FindPropertyRelative("reachDistance"), new GUIContent("Reach Distance"));
-            DrawTooltipEntries(part.FindPropertyRelative("tooltips"));
+            string title = (i + 1) + ". " + part.FindPropertyRelative("partName").stringValue;
+            part.isExpanded = EditorGUILayout.Foldout(part.isExpanded, title, true, EditorStyles.foldoutHeader);
+            bool remove = false;
+            if (part.isExpanded)
+            {
+                DrawPart(part);
+                EditorGUILayout.BeginHorizontal();
+                if (GUILayout.Button("Preview Path"))
+                    Preview(i);
+                if (GUILayout.Button("Clear Preview"))
+                    ClearPreview();
+                remove = GUILayout.Button("Remove Part");
+                EditorGUILayout.EndHorizontal();
+            }
+
             EditorGUILayout.EndVertical();
+            if (remove)
+            {
+                parts.DeleteArrayElementAtIndex(i);
+                break;
+            }
         }
+
+        if (GUILayout.Button("Add Part"))
+            parts.arraySize++;
     }
 
-    public static void DrawTooltipEntries(SerializedProperty tooltips)
+    private static void DrawPart(SerializedProperty part)
     {
-        EditorGUILayout.LabelField("Tooltips", EditorStyles.boldLabel);
-        int count = Mathf.Max(0, EditorGUILayout.IntField("Tooltip Count", tooltips.arraySize));
-        if (count != tooltips.arraySize)
-            tooltips.arraySize = count;
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("partName"), new GUIContent("Name"));
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("target"));
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("reachDistance"));
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("pathPoints"), true);
+        EditorGUILayout.Space(4f);
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("subtitles"), new GUIContent("Subtitles (played first)"), true);
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("tooltips"), new GUIContent("Tooltips (one by one)"), true);
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("tooltipGap"));
+    }
 
-        for (int i = 0; i < tooltips.arraySize; i++)
-        {
-            SerializedProperty tooltip = tooltips.GetArrayElementAtIndex(i);
-            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("Tooltip " + (i + 1), EditorStyles.miniBoldLabel);
-            EditorGUILayout.PropertyField(tooltip.FindPropertyRelative("text"), new GUIContent("Text"));
-            EditorGUILayout.PropertyField(tooltip.FindPropertyRelative("narration"), new GUIContent("Narration"));
-            EditorGUILayout.PropertyField(tooltip.FindPropertyRelative("delay"), new GUIContent("Delay (seconds)"));
-            EditorGUILayout.EndVertical();
-        }
+    private void Preview(int index)
+    {
+        serializedObject.ApplyModifiedProperties();
+        TourDirector director = (TourDirector)target;
+        TourPart part = director.Parts[index];
+        if (Application.isPlaying || director.Guidance == null || director.Player == null || part.target == null)
+            return;
+
+        director.Guidance.Show(director.Player, part.target, part.pathPoints);
+        SceneView.RepaintAll();
+    }
+
+    private void ClearPreview()
+    {
+        TourDirector director = (TourDirector)target;
+        if (!Application.isPlaying && director.Guidance != null)
+            director.Guidance.Hide();
+        SceneView.RepaintAll();
     }
 }
