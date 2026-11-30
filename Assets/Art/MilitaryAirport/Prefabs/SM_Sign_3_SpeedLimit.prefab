@@ -45,11 +45,11 @@ GameObject:
   - component: {fileID: 1030973142}
   - component: {fileID: 1800852694557119654}
   m_Layer: 0
-  m_Name: SM_Sign_3_SpeedLimit_LOD0
+  m_Name: Sign_3_SpeedLimit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1030973140
 Transform:

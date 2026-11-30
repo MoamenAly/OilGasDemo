@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 1030973160}
   - component: {fileID: 753751236585495665}
   m_Layer: 0
-  m_Name: SM_GateBarrier_1_LOD0
+  m_Name: GateBarrier
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

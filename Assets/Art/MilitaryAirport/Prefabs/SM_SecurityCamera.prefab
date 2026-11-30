@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 1030973543}
   - component: {fileID: 1030973544}
   m_Layer: 0
-  m_Name: SM_SecurityCamera_LOD0
+  m_Name: SecurityCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

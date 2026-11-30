@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 1030998419}
   - component: {fileID: 1030998420}
   - component: {fileID: 1030998421}
+  - component: {fileID: 8424112277907903843}
   m_Layer: 0
   m_Name: SM_Gate_Building
   m_TagString: Untagged
@@ -126,3 +127,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1030998418}
   m_Mesh: {fileID: 4300000, guid: abc00000000008248420476531636731, type: 3}
+--- !u!65 &8424112277907903843
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030998418}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.4, y: 3.6000004, z: 5.4000006}
+  m_Center: {x: -2.1963918, y: 1.7999995, z: -2.1963902}

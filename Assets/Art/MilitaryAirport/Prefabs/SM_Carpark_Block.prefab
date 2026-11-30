@@ -43,8 +43,9 @@ GameObject:
   - component: {fileID: 1030993128}
   - component: {fileID: 1030993129}
   - component: {fileID: 1030993130}
+  - component: {fileID: 5522634107827308889}
   m_Layer: 0
-  m_Name: SM_Carpark_Block_LOD0
+  m_Name: Carpark_Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -122,3 +123,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1030993127}
   m_Mesh: {fileID: 4300000, guid: abc00000000014177172589128804494, type: 3}
+--- !u!65 &5522634107827308889
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030993127}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.4, y: 0.15000041, z: 0.20000002}
+  m_Center: {x: -1.2000008, y: 0.07499979, z: 0.000000014901161}

@@ -45,11 +45,11 @@ GameObject:
   - component: {fileID: 1030973414}
   - component: {fileID: 9175934906846719080}
   m_Layer: 0
-  m_Name: SM_Sign_6_Stop_LOD0
+  m_Name: Sign_6_Stop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1030973412
 Transform:

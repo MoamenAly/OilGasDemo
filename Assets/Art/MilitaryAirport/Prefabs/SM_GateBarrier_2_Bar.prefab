@@ -45,11 +45,11 @@ GameObject:
   - component: {fileID: 1030973178}
   - component: {fileID: 6028092524583151294}
   m_Layer: 0
-  m_Name: SM_GateBarrier_2_Bar_LOD0
+  m_Name: GateBarrier_2_Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1030973176
 Transform:

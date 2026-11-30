@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 1030975380}
   - component: {fileID: 3607968957078142354}
   m_Layer: 0
-  m_Name: SM_Roadblock_1_LOD0
+  m_Name: Roadblock_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 1030972527}
   - component: {fileID: 1030972528}
   m_Layer: 0
-  m_Name: SM_FloodLight_4_LOD0
+  m_Name: FloodLight_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
