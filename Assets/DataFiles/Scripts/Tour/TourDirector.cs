@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
-using RTLTMPro;
+using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 /// <summary>
 /// Runs the tour: welcome, sliding gate, then for each part a guide arrow, narrated subtitles and tooltips one by one.
 /// </summary>
+// Runs first so the Arabic font is ready before any label shows text.
+[DefaultExecutionOrder(-100)]
 public class TourDirector : MonoBehaviour
 {
     public enum TourState
@@ -24,9 +27,22 @@ public class TourDirector : MonoBehaviour
     [SerializeField] private PlayerLocomotionLock locomotion;
     [SerializeField] private Transform player;
     [SerializeField] private TourGuideLine guidance;
+    [Tooltip("Any TextMeshPro text. Arabic lines are shaped and drawn right to left automatically.")]
     [FormerlySerializedAs("subtitle")]
-    [SerializeField] private RTLTextMeshPro subtitleLabel;
+    [SerializeField] private TMP_Text subtitleLabel;
     [SerializeField] private CanvasGroup subtitleGroup;
+
+    [Header("Language")]
+    [Tooltip("Language the tour opens in. The player can still change it on the welcome screen. Changing it here during Play switches the language straight away.")]
+    [SerializeField] private TourLanguage startLanguage = TourLanguage.Arabic;
+    [Tooltip("Open in the language the player chose last time instead of the Start Language.")]
+    [SerializeField] private bool rememberLastChoice;
+
+    [Header("Arabic")]
+    [Tooltip("Font used for subtitle lines that contain Arabic. Other lines keep the label's own font.")]
+    [SerializeField] private TMP_FontAsset arabicFont;
+    [Tooltip("Show digits in Arabic lines as English digits (123) instead of Arabic-Indic digits.")]
+    [SerializeField] private bool keepEnglishDigits = true;
     [SerializeField] private AudioSource narrationSource;
 
     [Tooltip("Reading speed for subtitles that have no narration clip.")]
@@ -34,8 +50,14 @@ public class TourDirector : MonoBehaviour
     [SerializeField, Min(0.1f)] private float minimumSubtitleTime = 2.5f;
     [SerializeField, Min(0.01f)] private float subtitleFade = 0.3f;
 
+    [Tooltip("Hide every part's target (the teleport) at the start, show only the current one together with its arrow, and hide it again when the player arrives.")]
+    [SerializeField] private bool showTargetsInOrder = true;
+    [SerializeField, Min(0.01f)] private float targetPopDuration = 0.5f;
+
     [SerializeField] private List<TourPart> parts = new List<TourPart>();
 
+    private TourLanguage appliedStartLanguage;
+    private readonly Dictionary<Transform, Vector3> targetScales = new Dictionary<Transform, Vector3>();
     private int partIndex;
     private bool skipRequested;
 
@@ -49,8 +71,14 @@ public class TourDirector : MonoBehaviour
         if (welcome != null)
             welcome.Entered += OnWelcomeEntered;
 
+        if (subtitleLabel == null && subtitleGroup != null)
+            subtitleLabel = subtitleGroup.GetComponentInChildren<TMP_Text>(true);
         if (subtitleGroup == null && subtitleLabel != null)
             subtitleGroup = subtitleLabel.GetComponentInParent<CanvasGroup>();
+        TourLocalization.ArabicFont = arabicFont;
+        TourLocalization.KeepEnglishDigits = keepEnglishDigits;
+        TourLocalization.Configure(startLanguage, rememberLastChoice);
+        appliedStartLanguage = startLanguage;
     }
 
     private void Start()
@@ -58,14 +86,38 @@ public class TourDirector : MonoBehaviour
         ClearSubtitle();
         if (guidance != null)
             guidance.Hide();
-        if (locomotion != null)
+
+        // Without a welcome screen the player waits frozen; the welcome screen sets its own controls.
+        if (locomotion != null && welcome == null)
             locomotion.SetLocked(true);
+
+        if (showTargetsInOrder)
+        {
+            foreach (TourPart part in parts)
+            {
+                if (part != null && part.target != null)
+                {
+                    targetScales[part.target] = part.target.localScale;
+                    part.target.gameObject.SetActive(false);
+                }
+            }
+        }
     }
 
     private void OnDestroy()
     {
         if (welcome != null)
             welcome.Entered -= OnWelcomeEntered;
+    }
+
+    private void OnValidate()
+    {
+        // Only react when Start Language itself was changed in the Inspector during Play.
+        if (!Application.isPlaying || !isActiveAndEnabled || startLanguage == appliedStartLanguage)
+            return;
+
+        appliedStartLanguage = startLanguage;
+        TourLocalization.Set(startLanguage);
     }
 
     private void Update()
@@ -112,6 +164,8 @@ public class TourDirector : MonoBehaviour
         if (player == null || partIndex >= parts.Count)
         {
             State = TourState.Done;
+            if (locomotion != null)
+                locomotion.SetMovementLocked(false);
             ClearSubtitle();
             if (guidance != null)
                 guidance.Hide();
@@ -123,8 +177,11 @@ public class TourDirector : MonoBehaviour
 
         TourPart part = parts[partIndex];
         State = TourState.Guide;
+        if (locomotion != null)
+            locomotion.SetMovementLocked(false);
+        ShowTarget(part.target);
         if (guidance != null)
-            guidance.Show(player, part.target, part.pathPoints);
+            guidance.Show(player, part.target, part.pathPoints, part.pathWidth, part.pathStyle);
     }
 
     private void TryArrive()
@@ -137,8 +194,36 @@ public class TourDirector : MonoBehaviour
 
         if (guidance != null)
             guidance.Hide();
+        HideTarget(part.target);
+
+        // Stand still at the stop, but keep looking around, until the next arrow appears.
+        if (locomotion != null)
+            locomotion.SetMovementLocked(true);
 
         StartCoroutine(PlayPart(part));
+    }
+
+    // The current teleport pops up with its arrow.
+    private void ShowTarget(Transform target)
+    {
+        if (!showTargetsInOrder || target == null || !targetScales.TryGetValue(target, out Vector3 scale))
+            return;
+
+        target.DOKill();
+        target.gameObject.SetActive(true);
+        target.localScale = Vector3.zero;
+        target.DOScale(scale, targetPopDuration).SetEase(Ease.OutBack).SetLink(target.gameObject);
+    }
+
+    // ...and shrinks away once the player has reached it.
+    private void HideTarget(Transform target)
+    {
+        if (!showTargetsInOrder || target == null || !targetScales.ContainsKey(target))
+            return;
+
+        target.DOKill();
+        target.DOScale(Vector3.zero, targetPopDuration).SetEase(Ease.InBack).SetLink(target.gameObject)
+            .OnComplete(() => target.gameObject.SetActive(false));
     }
 
     private IEnumerator PlayPart(TourPart part)
@@ -172,19 +257,20 @@ public class TourDirector : MonoBehaviour
 
     private IEnumerator PlaySubtitle(TourSubtitle subtitle)
     {
-        string text = subtitle.text ?? string.Empty;
-        if (subtitleLabel != null)
-            subtitleLabel.text = text;
+        string text = TourLocalization.Pick(subtitle.text, subtitle.arabicText) ?? string.Empty;
+        AudioClip narration = TourLocalization.IsArabic ? subtitle.arabicNarration : subtitle.narration;
+        TourLocalization.SetText(subtitleLabel, text);
 
         float duration = Mathf.Max(minimumSubtitleTime, text.Length / charactersPerSecond);
         if (narrationSource != null)
         {
             narrationSource.Stop();
-            if (subtitle.narration != null)
+            if (narration != null)
             {
-                narrationSource.clip = subtitle.narration;
+                narrationSource.clip = narration;
+                narrationSource.volume = 1f;
                 narrationSource.Play();
-                duration = subtitle.narration.length;
+                duration = narration.length;
             }
         }
 

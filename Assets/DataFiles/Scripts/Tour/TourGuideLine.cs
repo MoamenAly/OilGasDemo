@@ -32,6 +32,9 @@ public class TourGuideLine : MonoBehaviour
     private static readonly int VisibilityId = Shader.PropertyToID("_Visibility");
 
     private readonly List<Transform> waypoints = new List<Transform>();
+    private readonly List<Vector3> controls = new List<Vector3>();
+    private readonly List<Vector3> directions = new List<Vector3>();
+    private readonly List<float> strengths = new List<float>();
     private readonly List<float> waypointDistances = new List<float>();
     private readonly List<Vector3> samples = new List<Vector3>();
     private readonly RaycastHit[] hits = new RaycastHit[24];
@@ -43,6 +46,8 @@ public class TourGuideLine : MonoBehaviour
     private Transform from;
     private Transform to;
     private float step;
+    private float currentWidth = 1f;
+    private TourPathStyle currentStyle = TourPathStyle.Curve;
     private float pathLength;
     private float progress;
     private float visibility;
@@ -52,6 +57,9 @@ public class TourGuideLine : MonoBehaviour
     public IReadOnlyList<Vector3> PathSamples => samples;
 
     public bool IsShowing => showing;
+
+    /// <summary>Width used when a part does not set its own.</summary>
+    public float DefaultWidth => width;
 
     private void Awake()
     {
@@ -72,7 +80,21 @@ public class TourGuideLine : MonoBehaviour
 
     public void Show(Transform start, Transform end, IReadOnlyList<Transform> pathPoints)
     {
+        Show(start, end, pathPoints, 0f);
+    }
+
+    /// <param name="widthOverride">Ribbon width in metres for this path; 0 or less uses the default width.</param>
+    public void Show(Transform start, Transform end, IReadOnlyList<Transform> pathPoints, float widthOverride)
+    {
+        Show(start, end, pathPoints, widthOverride, TourPathStyle.Curve);
+    }
+
+    /// <param name="style">Curve bends smoothly through the points; Linear draws straight lines between them.</param>
+    public void Show(Transform start, Transform end, IReadOnlyList<Transform> pathPoints, float widthOverride, TourPathStyle style)
+    {
         Cache();
+        currentWidth = widthOverride > 0f ? widthOverride : width;
+        currentStyle = style;
         from = start;
         to = end;
         waypoints.Clear();
@@ -176,10 +198,7 @@ public class TourGuideLine : MonoBehaviour
 
     private void BuildSamples()
     {
-        List<Vector3> controls = new List<Vector3> { from.position };
-        foreach (Transform point in waypoints)
-            controls.Add(point.position);
-        controls.Add(to.position);
+        CollectControls();
 
         // Dense curve first, then equal steps along it so arrows keep an even size.
         List<Vector3> dense = new List<Vector3> { controls[0] };
@@ -189,12 +208,13 @@ public class TourGuideLine : MonoBehaviour
         {
             Vector3 p1 = controls[i];
             Vector3 p2 = controls[i + 1];
-            Vector3 p0 = i > 0 ? controls[i - 1] : p1 + (p1 - p2);
-            Vector3 p3 = i + 2 < controls.Count ? controls[i + 2] : p2 + (p2 - p1);
-            int divisions = Mathf.Max(8, Mathf.CeilToInt(Vector3.Distance(p1, p2) / 0.1f));
+            float length = Vector3.Distance(p1, p2);
+            Vector3 m1 = directions[i] * (length * strengths[i]);
+            Vector3 m2 = directions[i + 1] * (length * strengths[i + 1]);
+            int divisions = Mathf.Max(8, Mathf.CeilToInt(length / 0.1f));
             for (int j = 1; j <= divisions; j++)
             {
-                Vector3 point = CatmullRom(p0, p1, p2, p3, j / (float)divisions);
+                Vector3 point = Hermite(p1, m1, p2, m2, j / (float)divisions);
                 total += FlatDistance(dense[dense.Count - 1], point);
                 dense.Add(point);
             }
@@ -241,7 +261,7 @@ public class TourGuideLine : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            Vector3 side = SideAt(i) * (width * 0.5f);
+            Vector3 side = SideAt(i) * (currentWidth * 0.5f);
             if (TryGround(samples[i], reference, out float height))
             {
                 reference = height;
@@ -272,6 +292,49 @@ public class TourGuideLine : MonoBehaviour
             Vector3 point = samples[i];
             point.y = smooth[i] + groundLift;
             samples[i] = point;
+        }
+    }
+
+    // Points the curve passes through, and the direction it takes at each one.
+    private void CollectControls()
+    {
+        controls.Clear();
+        directions.Clear();
+        strengths.Clear();
+
+        controls.Add(from.position);
+        directions.Add(Vector3.zero);
+        strengths.Add(1f);
+        foreach (Transform point in waypoints)
+        {
+            TourPathPoint settings = point.GetComponent<TourPathPoint>();
+            Vector3 steer = settings != null ? settings.SteerDirection : Vector3.zero;
+            controls.Add(point.position);
+            directions.Add(steer);
+            strengths.Add(steer != Vector3.zero ? settings.curveStrength : 1f);
+        }
+
+        controls.Add(to.position);
+        directions.Add(Vector3.zero);
+        strengths.Add(1f);
+
+        int last = controls.Count - 1;
+        if (currentStyle == TourPathStyle.Linear)
+        {
+            // No tangents: each segment becomes a straight line from point to point.
+            for (int i = 0; i <= last; i++)
+                strengths[i] = 0f;
+        }
+
+        for (int i = 0; i <= last; i++)
+        {
+            if (directions[i] != Vector3.zero)
+                continue;
+
+            Vector3 ahead = i < last ? Flat(controls[i + 1] - controls[i]) : Vector3.zero;
+            Vector3 behind = i > 0 ? Flat(controls[i] - controls[i - 1]) : Vector3.zero;
+            Vector3 direction = ahead + behind;
+            directions[i] = direction.sqrMagnitude < 0.0001f ? (ahead != Vector3.zero ? ahead : behind) : direction.normalized;
         }
     }
 
@@ -321,7 +384,7 @@ public class TourGuideLine : MonoBehaviour
         int t = 0;
         for (int i = 0; i < count; i++)
         {
-            Vector3 side = SideAt(i) * width;
+            Vector3 side = SideAt(i) * currentWidth;
             for (int c = 0; c < Columns; c++)
             {
                 float x = c / (Columns - 1f);
@@ -354,7 +417,7 @@ public class TourGuideLine : MonoBehaviour
         if (block == null)
             block = new MaterialPropertyBlock();
 
-        block.SetFloat(WidthId, width);
+        block.SetFloat(WidthId, currentWidth);
         block.SetFloat(PathLengthId, pathLength);
         block.SetFloat(ProgressId, progress);
         block.SetFloat(VisibilityId, Mathf.SmoothStep(0f, 1f, visibility));
@@ -395,24 +458,17 @@ public class TourGuideLine : MonoBehaviour
         return Mathf.Sqrt(FlatSqrDistance(a, b));
     }
 
-    /// <summary>Centripetal Catmull-Rom: passes through every point without loops or overshoot.</summary>
-    private static Vector3 CatmullRom(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
+    /// <summary>Cubic Hermite curve: passes through p1 and p2 leaving and arriving along m1 and m2.</summary>
+    private static Vector3 Hermite(Vector3 p1, Vector3 m1, Vector3 p2, Vector3 m2, float t)
     {
-        float t1 = Knot(p0, p1);
-        float t2 = t1 + Knot(p1, p2);
-        float t3 = t2 + Knot(p2, p3);
-        float u = Mathf.Lerp(t1, t2, t);
-
-        Vector3 a1 = Vector3.LerpUnclamped(p0, p1, u / t1);
-        Vector3 a2 = Vector3.LerpUnclamped(p1, p2, (u - t1) / (t2 - t1));
-        Vector3 a3 = Vector3.LerpUnclamped(p2, p3, (u - t2) / (t3 - t2));
-        Vector3 b1 = Vector3.LerpUnclamped(a1, a2, u / t2);
-        Vector3 b2 = Vector3.LerpUnclamped(a2, a3, (u - t1) / (t3 - t1));
-        return Vector3.LerpUnclamped(b1, b2, (u - t1) / (t2 - t1));
+        float t2 = t * t;
+        float t3 = t2 * t;
+        return (2f * t3 - 3f * t2 + 1f) * p1 + (t3 - 2f * t2 + t) * m1 + (-2f * t3 + 3f * t2) * p2 + (t3 - t2) * m2;
     }
 
-    private static float Knot(Vector3 a, Vector3 b)
+    private static Vector3 Flat(Vector3 vector)
     {
-        return Mathf.Max(0.01f, Mathf.Sqrt(Vector3.Distance(a, b)));
+        vector.y = 0f;
+        return vector.sqrMagnitude < 0.000001f ? Vector3.zero : vector.normalized;
     }
 }

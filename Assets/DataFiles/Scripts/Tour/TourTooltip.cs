@@ -16,6 +16,12 @@ public class TourTooltip : MonoBehaviour
     [SerializeField] private CanvasGroup panel;
     [SerializeField] private AudioClip showClip;
 
+    [Header("Title")]
+    [Tooltip("English title. Empty = the text already on the panel.")]
+    [SerializeField] private string englishTitle;
+    [Tooltip("Arabic title. Empty = the English title.")]
+    [SerializeField] private string arabicTitle;
+
     [Header("Open")]
     [SerializeField, Min(0.01f)] private float dotDuration = 0.4f;
     [Tooltip("The panel first stretches sideways from the line as a thin strip.")]
@@ -56,9 +62,26 @@ public class TourTooltip : MonoBehaviour
         Initialize();
     }
 
+    private void OnEnable()
+    {
+        TourLocalization.Changed += RefreshTitle;
+    }
+
     private void OnDisable()
     {
+        TourLocalization.Changed -= RefreshTitle;
         StopAnimation();
+    }
+
+    /// <summary>Puts the title for the current language on the panel.</summary>
+    public void RefreshTitle()
+    {
+        if (title == null)
+            return;
+
+        TourLocalization.Apply(title, englishTitle, arabicTitle);
+        if (title.isRightToLeftText || !IsOpening)
+            title.maxVisibleCharacters = int.MaxValue;
     }
 
     public void Show()
@@ -77,6 +100,7 @@ public class TourTooltip : MonoBehaviour
         if (panel != null)
         {
             panel.gameObject.SetActive(true);
+            RefreshTitle();
             Canvas.ForceUpdateCanvases();
         }
 
@@ -163,8 +187,10 @@ public class TourTooltip : MonoBehaviour
             sequence.Insert(at, rows[i].transform.DOScale(Vector3.one, rowDuration).SetEase(Ease.OutCubic));
         }
 
-        if (title != null)
+        // Arabic is drawn right to left, so it fades in with its row instead of typing.
+        if (title != null && !title.isRightToLeftText)
         {
+            title.ForceMeshUpdate();
             int length = title.textInfo != null ? title.textInfo.characterCount : title.text.Length;
             sequence.Insert(unfold + unfoldDuration * 0.4f, DOTween.To(() => 0, value => title.maxVisibleCharacters = value, length, titleDuration).SetEase(Ease.Linear));
         }
@@ -201,6 +227,8 @@ public class TourTooltip : MonoBehaviour
         {
             panelScale = panel.transform.localScale;
             title = panel.GetComponentInChildren<TMP_Text>(true);
+            if (title != null && string.IsNullOrEmpty(englishTitle))
+                englishTitle = title.text;
             CollectRows();
         }
 
@@ -240,7 +268,7 @@ public class TourTooltip : MonoBehaviour
         }
 
         if (title != null)
-            title.maxVisibleCharacters = 0;
+            title.maxVisibleCharacters = title.isRightToLeftText ? int.MaxValue : 0;
 
         if (panel != null)
         {
