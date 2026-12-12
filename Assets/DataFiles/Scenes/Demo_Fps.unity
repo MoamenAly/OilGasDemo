@@ -26693,8 +26693,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 70
+  m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -49413,6 +49413,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -4544943949532982360, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
     - target: {fileID: -4412024693038982929, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -49514,6 +49518,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
     - target: {fileID: 7319984727607563827, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
+    - target: {fileID: 7402808210678032417, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
@@ -103794,59 +103802,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ea64ab36ce2bfa46be92b5b55b0ada3, type: 3}
---- !u!1 &1489148637
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1489148639}
-  - component: {fileID: 1489148638}
-  m_Layer: 0
-  m_Name: BlockingCollider
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!65 &1489148638
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1489148637}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 11.858971, y: 1.5518532, z: 0.5612335}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!4 &1489148639
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1489148637}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.19535823, y: 0.7750721, z: 0.039264906}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 743518672}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1490699269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106699,6 +106654,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -4544943949532982360, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
     - target: {fileID: -4412024693038982929, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -106725,7 +106684,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
       propertyPath: m_Name
-      value: Frontier Pitts LoTracker Sliding Gate (1)
+      value: Frontier Pitts LoTracker Sliding Gate Main
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
       propertyPath: m_IsActive
@@ -106807,6 +106766,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
+    - target: {fileID: 7402808210678032417, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
     - target: {fileID: 8524823538139195233, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -106825,18 +106788,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 6674d4b297038a24f8e713e295c56e96, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1489148639}
+    m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 449538813170140139, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1529236622}
   m_SourcePrefab: {fileID: 100100000, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
 --- !u!1 &1529236621 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
+  m_CorrespondingSourceObject: {fileID: 449538813170140139, guid: 6e32bbd1a9064ef408e5cbc14be3c192, type: 3}
   m_PrefabInstance: {fileID: 1529236620}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1529236622
@@ -106853,10 +106813,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlidingGate
   targetLocalX: 28
   duration: 4
-  slideClip: {fileID: 8300000, guid: 2a296126bed343440bb80dfc02c42258, type: 3}
+  slideClip: {fileID: 8300000, guid: a0a6ddd60a8950a40bddd7a1795aba26, type: 3}
   openSignal: {fileID: 397156115}
   closedSignal: {fileID: 540365219}
-  switchInterval: 0.35
+  switchInterval: 0.5
 --- !u!1 &1529763320 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7682006564632885433, guid: afba6ab39b52da640912256b9f967bec, type: 3}
@@ -146011,7 +145971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TourDirector
   welcome: {fileID: 1633899328}
-  gate: {fileID: 1529236622}
+  gate: {fileID: 0}
   locomotion: {fileID: 1516875821}
   player: {fileID: 1516875816}
   guidance: {fileID: 2087922720}
@@ -146028,7 +145988,7 @@ MonoBehaviour:
   showTargetsInOrder: 1
   targetPopDuration: 0.5
   parts:
-  - partName: Entrance Kiosk
+  - partName: Teleport_1
     target: {fileID: 401676644}
     reachDistance: 2.2
     pathStyle: 1
@@ -146036,19 +145996,23 @@ MonoBehaviour:
     pathPoints:
     - {fileID: 482125768}
     subtitles:
-    - text: Welcome to the site. This is the entrance kiosk.
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 \u0641\u064A
-        \u0627\u0644\u0645\u0648\u0642\u0639. \u0647\u0630\u0627 \u0647\u0648 \u0643\u0634\u0643
-        \u0627\u0644\u0645\u062F\u062E\u0644."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: The warning beacon alerts people on foot when the gate is in use.
-      narration: {fileID: 0}
-      arabicText: "\u062A\u0646\u0628\u0647 \u0645\u0646\u0627\u0631\u0629 \u0627\u0644\u062A\u062D\u0630\u064A\u0631
-        \u0627\u0644\u0645\u0634\u0627\u0629 \u0639\u0646\u062F\u0645\u0627 \u062A\u0643\u0648\u0646
-        \u0627\u0644\u0628\u0648\u0627\u0628\u0629 \u0642\u064A\u062F \u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u0644\u0642\u062F \u0648\u0635\u0644\u0646\u0627 \u0627\u0644\u0622\u0646
+        \u0625\u0644\u0649 \u0627\u0644\u0645\u062F\u062E\u0644 \u0627\u0644\u0631\u0626\u064A\u0633\u064A
+        \u0644\u0644\u0645\u062D\u0637\u0629.\n\u0642\u0628\u0644 \u0627\u0644\u062F\u062E\u0648\u0644\u060C
+        \u064A\u0631\u062C\u0649 \u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0634\u0627\u0634\u0629
+        \u0627\u0644\u062A\u062D\u0643\u0645 \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A\u0629
+        \u0627\u0644\u0645\u0648\u062C\u0648\u062F\u0629 \u0628\u062C\u0648\u0627\u0631
+        \u0627\u0644\u0628\u0648\u0627\u0628\u0629 \u0644\u0628\u062F\u0621 \u0625\u062C\u0631\u0627\u0621\u0627\u062A
+        \u0627\u0644\u062F\u062E\u0648\u0644 \u0648\u0641\u062A\u062D \u0627\u0644\u0628\u0648\u0627\u0628\u0629
+        \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629.\n\u0628\u0639\u062F \u0630\u0644\u0643\u060C
+        \u064A\u0645\u0643\u0646\u0646\u0627 \u0627\u0644\u0628\u062F\u0621 \u0641\u064A
+        \u062C\u0648\u0644\u062A\u0646\u0627 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u062D\u0637\u0629
+        \u0648\u0627\u0644\u062A\u0639\u0631\u0641 \u0639\u0644\u0649 \u0648\u062D\u062F\u0627\u062A\u0647\u0627
+        \u0648\u0645\u0631\u0627\u062D\u0644 \u062A\u0634\u063A\u064A\u0644\u0647\u0627
+        \u0627\u0644\u0645\u062E\u062A\u0644\u0641\u0629"
+      arabicNarration: {fileID: 8300000, guid: fff9f6d2f517b7046b663a51e81dfcbc, type: 3}
       extraDelay: 0.5
     - text: Follow the arrows on the ground to reach each stop.
       narration: {fileID: 0}
@@ -146062,7 +146026,7 @@ MonoBehaviour:
     - {fileID: 1733919469}
     - {fileID: 429211000}
     tooltipGap: 1.5
-  - partName: Pump Area Pipeline
+  - partName: Teleport_2
     target: {fileID: 1738713090}
     reachDistance: 1.5
     pathStyle: 1
@@ -146074,41 +146038,46 @@ MonoBehaviour:
     - {fileID: 1631306923}
     - {fileID: 1296757815}
     subtitles:
-    - text: This is the pump area pipeline.
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u0647\u0630\u0627 \u0647\u0648 \u062E\u0637 \u0623\u0646\u0627\u0628\u064A\u0628
-        \u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0645\u0636\u062E\u0627\u062A."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: This main line carries fluid between the pumps and the rest of the plant.
-      narration: {fileID: 0}
-      arabicText: "\u064A\u0646\u0642\u0644 \u0647\u0630\u0627 \u0627\u0644\u062E\u0637
-        \u0627\u0644\u0631\u0626\u064A\u0633\u064A \u0627\u0644\u0633\u0627\u0626\u0644
-        \u0628\u064A\u0646 \u0627\u0644\u0645\u0636\u062E\u0627\u062A \u0648\u0628\u0642\u064A\u0629
-        \u0627\u0644\u0645\u062D\u0637\u0629."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Valves along the line let operators isolate a section safely before maintenance.
-      narration: {fileID: 0}
-      arabicText: "\u062A\u062A\u064A\u062D \u0627\u0644\u0635\u0645\u0627\u0645\u0627\u062A
-        \u0639\u0644\u0649 \u0637\u0648\u0644 \u0627\u0644\u062E\u0637 \u0644\u0644\u0645\u0634\u063A\u0644\u064A\u0646
-        \u0639\u0632\u0644 \u062C\u0632\u0621 \u0645\u0646\u0647 \u0628\u0623\u0645\u0627\u0646
-        \u0642\u0628\u0644 \u0627\u0644\u0635\u064A\u0627\u0646\u0629."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Look at the marked equipment as each label appears.
-      narration: {fileID: 0}
-      arabicText: "\u0627\u0646\u0638\u0631 \u0625\u0644\u0649 \u0627\u0644\u0645\u0639\u062F\u0627\u062A
-        \u0627\u0644\u0645\u062D\u062F\u062F\u0629 \u0639\u0646\u062F \u0638\u0647\u0648\u0631
-        \u0643\u0644 \u0639\u0644\u0627\u0645\u0629."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u062A\u0628\u062F\u0623 \u0631\u062D\u0644\u0629 \u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u0645\u064A\u0627\u0647 \u0645\u0646 \u0645\u0646\u0637\u0642\u0629
+        \u0627\u0633\u062A\u0642\u0628\u0627\u0644 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0632\u064A\u062A\u064A\u0629\u060C \u062D\u064A\u062B \u064A\u062A\u0645
+        \u0627\u0633\u062A\u0642\u0628\u0627\u0644 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0645\u0635\u0627\u062D\u0628\u0629 \u0644\u0644\u0639\u0645\u0644\u064A\u0627\u062A
+        \u0627\u0644\u0646\u0641\u0637\u064A\u0629 \u0648\u062A\u062C\u0645\u064A\u0639\u0647\u0627
+        \u062F\u0627\u062E\u0644 \u062E\u0632\u0627\u0646 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644.\n\u062A\u062D\u062A\u0648\u064A
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u064A\u0627\u0647 \u0639\u0644\u0649
+        \u0646\u0633\u0628 \u0645\u062A\u0641\u0627\u0648\u062A\u0629 \u0645\u0646
+        \u0627\u0644\u0632\u064A\u062A \u0648\u0627\u0644\u0645\u0648\u0627\u062F
+        \u0627\u0644\u0639\u0627\u0644\u0642\u0629\u060C \u0648\u0644\u0630\u0644\u0643
+        \u062A\u062A\u0637\u0644\u0628 \u0627\u0644\u0645\u0631\u0648\u0631 \u0628\u0639\u062F\u0629
+        \u0645\u0631\u0627\u062D\u0644 \u0645\u0646 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629
+        \u0642\u0628\u0644 \u0623\u0646 \u062A\u0635\u0628\u062D \u0645\u0646\u0627\u0633\u0628\u0629
+        \u0644\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062D\u0642\u0646.\n\u064A\u0639\u0645\u0644
+        \u062E\u0632\u0627\u0646 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644
+        \u0639\u0644\u0649 \u062A\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0648\u062A\u0648\u0641\u064A\u0631 \u062A\u062F\u0641\u0642 \u0623\u0643\u062B\u0631
+        \u0627\u0633\u062A\u0642\u0631\u0627\u0631\u0627\u064B \u0625\u0644\u0649
+        \u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u062A\u0627\u0644\u064A\u0629\u060C \u0645\u0639 \u0645\u062A\u0627\u0628\u0639\u0629
+        \u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0645\u064A\u0627\u0647 \u0648\u0645\u0639\u062F\u0644\u0627\u062A
+        \u0627\u0644\u062A\u062F\u0641\u0642 \u0627\u0644\u062F\u0627\u062E\u0644
+        \u0648\u0627\u0644\u062E\u0627\u0631\u062C \u0645\u0646 \u0627\u0644\u062E\u0632\u0627\u0646.\n\u0648\u0645\u0646
+        \u0647\u0630\u0647 \u0627\u0644\u0646\u0642\u0637\u0629 \u062A\u0628\u062F\u0623
+        \u0631\u062D\u0644\u0629 \u0627\u0644\u0645\u064A\u0627\u0647 \u0639\u0628\u0631
+        \u0645\u0646\u0638\u0648\u0645\u0629 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629
+        \u0644\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0645\u0633\u062A\u0648\u0649
+        \u0627\u0644\u062C\u0648\u062F\u0629 \u0627\u0644\u0645\u0637\u0644\u0648\u0628.\n"
+      arabicNarration: {fileID: 8300000, guid: cb15ad88166b48c4f99c08a9a25581b7, type: 3}
       extraDelay: 0.5
     tooltips:
     - {fileID: 654605921}
     - {fileID: 1793264323}
     - {fileID: 611641749}
     tooltipGap: 1.5
-  - partName: Separator
+  - partName: Teleport_3
     target: {fileID: 1604312763}
     reachDistance: 1.5
     pathStyle: 1
@@ -146119,33 +146088,42 @@ MonoBehaviour:
     - {fileID: 18886558}
     - {fileID: 593258304}
     subtitles:
-    - text: This is the separator, a long horizontal vessel.
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u0647\u0630\u0627 \u0647\u0648 \u0627\u0644\u0641\u0627\u0635\u0644\u060C
-        \u0648\u0647\u0648 \u0648\u0639\u0627\u0621 \u0623\u0641\u0642\u064A \u0637\u0648\u064A\u0644."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: It separates the incoming mixture into different streams.
-      narration: {fileID: 0}
-      arabicText: "\u064A\u0641\u0635\u0644 \u0627\u0644\u062E\u0644\u064A\u0637
-        \u0627\u0644\u062F\u0627\u062E\u0644 \u0625\u0644\u0649 \u062A\u064A\u0627\u0631\u0627\u062A
-        \u0645\u062E\u062A\u0644\u0641\u0629."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Valves and a ladder give operators safe access for checks.
-      narration: {fileID: 0}
-      arabicText: "\u062A\u0648\u0641\u0631 \u0627\u0644\u0635\u0645\u0627\u0645\u0627\u062A
-        \u0648\u0627\u0644\u0633\u0644\u0645 \u0644\u0644\u0645\u0634\u063A\u0644\u064A\u0646
-        \u0648\u0635\u0648\u0644\u0627\u064B \u0622\u0645\u0646\u0627\u064B \u0644\u0625\u062C\u0631\u0627\u0621
-        \u0627\u0644\u0641\u062D\u0648\u0635\u0627\u062A."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u0628\u0639\u062F \u062A\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0641\u064A \u062E\u0632\u0627\u0646 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644\u060C
+        \u062A\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0648\u062D\u062F\u0629
+        \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0623\u0648\u0644\u064A CPI Clarifier\u060C
+        \u0648\u0647\u064A \u0625\u062D\u062F\u0649 \u0627\u0644\u0645\u0631\u0627\u062D\u0644
+        \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0629 \u0641\u064A \u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u0632\u064A\u062A\u064A\u0629.\n\u062A\u0639\u062A\u0645\u062F
+        \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649
+        \u0645\u0628\u062F\u0623 \u0627\u0644\u0641\u0635\u0644 \u0628\u0627\u0644\u062C\u0627\u0630\u0628\u064A\u0629
+        \u0648\u0627\u0644\u062A\u0627\u0644\u062D\u0645\u060C \u062D\u064A\u062B
+        \u062A\u0633\u0627\u0639\u062F \u0639\u0644\u0649 \u0641\u0635\u0644 \u0642\u0637\u0631\u0627\u062A
+        \u0627\u0644\u0632\u064A\u062A \u0627\u0644\u062D\u0631\u0629 \u0648\u0627\u0644\u0645\u0648\u0627\u062F
+        \u0627\u0644\u0639\u0627\u0644\u0642\u0629 \u0639\u0646 \u0627\u0644\u0645\u064A\u0627\u0647.\n\u0623\u062B\u0646\u0627\u0621
+        \u0645\u0631\u0648\u0631 \u0627\u0644\u0645\u064A\u0627\u0647 \u062F\u0627\u062E\u0644
+        \u0627\u0644\u0648\u062D\u062F\u0629\u060C \u062A\u0646\u0641\u0635\u0644
+        \u0642\u0637\u0631\u0627\u062A \u0627\u0644\u0632\u064A\u062A \u0648\u062A\u062A\u062C\u0645\u0639
+        \u0644\u062A\u0634\u0643\u0644 \u0637\u0628\u0642\u0629 \u064A\u0645\u0643\u0646
+        \u0641\u0635\u0644\u0647\u0627 \u0639\u0646 \u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u064A\u0627\u0647\u060C
+        \u0628\u064A\u0646\u0645\u0627 \u062A\u0633\u062A\u0645\u0631 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0641\u064A \u0627\u062A\u062C\u0627\u0647 \u0645\u0631\u0627\u062D\u0644
+        \u0627\u0644\u062A\u0631\u0634\u064A\u062D \u0627\u0644\u062A\u0627\u0644\u064A\u0629.\n\u0648\u062A\u0633\u0627\u0639\u062F
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0639\u0644\u0649
+        \u062A\u0642\u0644\u064A\u0644 \u0627\u0644\u062D\u0645\u0644 \u0627\u0644\u0648\u0627\u0642\u0639
+        \u0639\u0644\u0649 \u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062A\u0631\u0634\u064A\u062D\u060C
+        \u0648\u062A\u062D\u0633\u064A\u0646 \u0643\u0641\u0627\u0621\u0629 \u0639\u0645\u0644\u064A\u0629
+        \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629"
+      arabicNarration: {fileID: 8300000, guid: 66e99b7754c597e4c96857278395dd28, type: 3}
       extraDelay: 0.5
     tooltips:
     - {fileID: 282557110}
     - {fileID: 531582199}
     - {fileID: 792443475}
     tooltipGap: 1.5
-  - partName: Storage Vessels
+  - partName: Teleport_4
     target: {fileID: 300744502}
     reachDistance: 1.5
     pathStyle: 1
@@ -146158,63 +146136,94 @@ MonoBehaviour:
     - {fileID: 1774274556}
     - {fileID: 1270327105}
     subtitles:
-    - text: These are the storage vessels.
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u0647\u0630\u0647 \u0647\u064A \u0623\u0648\u0639\u064A\u0629
-        \u0627\u0644\u062A\u062E\u0632\u064A\u0646."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Pipes on the supports connect them to the rest of the plant.
-      narration: {fileID: 0}
-      arabicText: "\u062A\u0631\u0628\u0637\u0647\u0627 \u0627\u0644\u0623\u0646\u0627\u0628\u064A\u0628
-        \u0627\u0644\u0645\u062B\u0628\u062A\u0629 \u0639\u0644\u0649 \u0627\u0644\u062F\u0639\u0627\u0645\u0627\u062A
-        \u0628\u0628\u0642\u064A\u0629 \u0627\u0644\u0645\u062D\u0637\u0629."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Keep the walkway between them clear at all times.
-      narration: {fileID: 0}
-      arabicText: "\u062D\u0627\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u0645\u0645\u0631
-        \u0628\u064A\u0646\u0647\u0627 \u062E\u0627\u0644\u064A\u0627\u064B \u0641\u064A
-        \u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0648\u0642\u0627\u062A."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u0628\u0639\u062F \u0645\u0631\u062D\u0644\u0629 \u0627\u0644\u0641\u0635\u0644
+        \u0627\u0644\u0623\u0648\u0644\u064A\u060C \u062A\u0646\u062A\u0642\u0644
+        \u0627\u0644\u0645\u064A\u0627\u0647 \u0625\u0644\u0649 \u0648\u062D\u062F\u0627\u062A
+        \u0627\u0644\u062A\u0631\u0634\u064A\u062D Nutshell Filters\u060C \u0648\u0627\u0644\u062A\u064A
+        \u062A\u0639\u0645\u0644 \u0639\u0644\u0649 \u0625\u0632\u0627\u0644\u0629
+        \u0645\u0632\u064A\u062F \u0645\u0646 \u0642\u0637\u0631\u0627\u062A \u0627\u0644\u0632\u064A\u062A
+        \u0648\u0627\u0644\u062C\u0633\u064A\u0645\u0627\u062A \u0627\u0644\u0639\u0627\u0644\u0642\u0629
+        \u0627\u0644\u0645\u062A\u0628\u0642\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u064A\u0627\u0647.\n\u062A\u0633\u062A\u062E\u062F\u0645
+        \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0648\u0633\u0637
+        \u062A\u0631\u0634\u064A\u062D \u062D\u0628\u064A\u0628\u064A\u0627\u064B
+        \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0642\u0634\u0648\u0631
+        \u0627\u0644\u0645\u0643\u0633\u0631\u0627\u062A\u060C \u062D\u064A\u062B
+        \u062A\u0645\u0631 \u0627\u0644\u0645\u064A\u0627\u0647 \u062E\u0644\u0627\u0644
+        \u0627\u0644\u0648\u0633\u0637 \u0627\u0644\u0645\u0631\u0634\u062D \u0627\u0644\u0630\u064A
+        \u064A\u0633\u0627\u0639\u062F \u0639\u0644\u0649 \u0627\u062D\u062A\u062C\u0627\u0632
+        \u0627\u0644\u0645\u0644\u0648\u062B\u0627\u062A \u0627\u0644\u0645\u062A\u0628\u0642\u064A\u0629.\n\u062A\u062A\u0643\u0648\u0646
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0645\u0646
+        \u0648\u062D\u062F\u062A\u064A \u062A\u0631\u0634\u064A\u062D A \u0648B\u060C
+        \u0648\u064A\u0645\u0643\u0646 \u0645\u062A\u0627\u0628\u0639\u0629 \u062D\u0627\u0644\u0629
+        \u0643\u0644 \u0648\u062D\u062F\u0629\u060C \u0648\u0645\u0639\u0631\u0641\u0629
+        \u0623\u064A\u0647\u0645\u0627 \u0641\u064A \u0627\u0644\u062E\u062F\u0645\u0629
+        \u0648\u0623\u064A\u0647\u0645\u0627 \u0645\u062A\u0627\u062D \u0644\u0644\u062A\u0634\u063A\u064A\u0644
+        \u0623\u0648 \u062E\u0627\u0631\u062C \u0627\u0644\u062E\u062F\u0645\u0629.\n\u0643\u0645\u0627
+        \u062A\u062A\u0645 \u0645\u0631\u0627\u0642\u0628\u0629 \u0641\u0631\u0642
+        \u0627\u0644\u0636\u063A\u0637 \u0639\u0628\u0631 \u0627\u0644\u0645\u0631\u0634\u062D\u0627\u062A\u060C
+        \u062D\u064A\u062B \u064A\u0633\u0627\u0639\u062F \u062A\u063A\u064A\u0631\u0647
+        \u0639\u0644\u0649 \u062A\u0642\u064A\u064A\u0645 \u062D\u0627\u0644\u0629
+        \u0627\u0644\u0645\u0631\u0634\u062D \u0648\u0643\u0641\u0627\u0621\u0629
+        \u0623\u062F\u0627\u0626\u0647\u060C \u0648\u062A\u062D\u062F\u064A\u062F
+        \u0627\u0644\u062D\u0627\u062C\u0629 \u0625\u0644\u0649 \u0625\u062C\u0631\u0627\u0621\u0627\u062A
+        \u0627\u0644\u063A\u0633\u0644 \u0648\u0641\u0642 \u0646\u0638\u0627\u0645
+        \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u0639\u062A\u0645\u062F"
+      arabicNarration: {fileID: 8300000, guid: cb8faf03b40ad8140bfe237a243b31f8, type: 3}
       extraDelay: 0.5
     tooltips:
     - {fileID: 941318727}
     - {fileID: 1127801107}
     - {fileID: 705472595}
     tooltipGap: 1.5
-  - partName: Filter Skid
+  - partName: Teleport_5
     target: {fileID: 516834205}
     reachDistance: 1.5
     pathStyle: 1
     pathWidth: 0.35
     pathPoints: []
     subtitles:
-    - text: This is the filter skid.
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u0647\u0630\u0647 \u0647\u064A \u0648\u062D\u062F\u0629 \u0627\u0644\u062A\u0631\u0634\u064A\u062D."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: The filter vessel removes solid particles from the flow.
-      narration: {fileID: 0}
-      arabicText: "\u064A\u0632\u064A\u0644 \u0648\u0639\u0627\u0621 \u0627\u0644\u062A\u0631\u0634\u064A\u062D
-        \u0627\u0644\u062C\u0632\u064A\u0626\u0627\u062A \u0627\u0644\u0635\u0644\u0628\u0629
-        \u0645\u0646 \u0627\u0644\u062A\u062F\u0641\u0642."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Operators control and monitor it from the panel at the front.
-      narration: {fileID: 0}
-      arabicText: "\u064A\u062A\u062D\u0643\u0645 \u0627\u0644\u0645\u0634\u063A\u0644\u0648\u0646
-        \u0628\u0647\u0627 \u0648\u064A\u0631\u0627\u0642\u0628\u0648\u0646\u0647\u0627
-        \u0645\u0646 \u0627\u0644\u0644\u0648\u062D\u0629 \u0627\u0644\u0623\u0645\u0627\u0645\u064A\u0629."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u062A\u0635\u0644 \u0627\u0644\u0645\u064A\u0627\u0647 \u0628\u0639\u062F
+        \u0630\u0644\u0643 \u0625\u0644\u0649 \u0645\u0631\u062D\u0644\u0629 \u0627\u0644\u062A\u0631\u0634\u064A\u062D
+        \u0627\u0644\u0646\u0647\u0627\u0626\u064A \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645
+        \u0648\u062D\u062F\u0627\u062A Cartridge Filters.\n\u062A\u0647\u062F\u0641
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0625\u0644\u0649
+        \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u062C\u0633\u064A\u0645\u0627\u062A
+        \u0627\u0644\u062F\u0642\u064A\u0642\u0629 \u0627\u0644\u0645\u062A\u0628\u0642\u064A\u0629
+        \u0641\u064A \u0627\u0644\u0645\u064A\u0627\u0647\u060C \u0648\u0627\u0644\u062A\u064A
+        \u0642\u062F \u0644\u0627 \u062A\u062A\u0645\u0643\u0646 \u0645\u0631\u0627\u062D\u0644
+        \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629
+        \u0645\u0646 \u0625\u0632\u0627\u0644\u062A\u0647\u0627 \u0628\u0627\u0644\u0643\u0627\u0645\u0644.\n\u0648\u062A\u064F\u0639\u062F
+        \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0645\u0631\u062D\u0644\u0629
+        \u062D\u0645\u0627\u064A\u0629 \u0645\u0647\u0645\u0629 \u0644\u0644\u0645\u0639\u062F\u0627\u062A
+        \u0627\u0644\u0648\u0627\u0642\u0639\u0629 \u0641\u064A \u0627\u0644\u0645\u0631\u0627\u062D\u0644
+        \u0627\u0644\u062A\u0627\u0644\u064A\u0629\u060C \u062E\u0627\u0635\u0629
+        \u062E\u0632\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629 \u0648\u0645\u0636\u062E\u0627\u062A
+        \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0639\u0627\u0644\u064A.\n\u064A\u062A\u0645
+        \u062E\u0644\u0627\u0644 \u0647\u0630\u0647 \u0627\u0644\u0645\u0631\u062D\u0644\u0629
+        \u0645\u062A\u0627\u0628\u0639\u0629 \u0641\u0631\u0642 \u0627\u0644\u0636\u063A\u0637
+        \u0639\u0628\u0631 \u0627\u0644\u0645\u0631\u0634\u062D\u0627\u062A \u0648\u0645\u0631\u0627\u0642\u0628\u0629
+        \u062C\u0648\u062F\u0629 \u0627\u0644\u0645\u064A\u0627\u0647 \u0639\u0646\u062F
+        \u0627\u0644\u0645\u062F\u062E\u0644 \u0648\u0627\u0644\u0645\u062E\u0631\u062C\u060C
+        \u062D\u064A\u062B \u064A\u0634\u064A\u0631 \u0627\u0631\u062A\u0641\u0627\u0639
+        \u0641\u0631\u0642 \u0627\u0644\u0636\u063A\u0637 \u0625\u0644\u0649 \u0632\u064A\u0627\u062F\u0629
+        \u0627\u0644\u062D\u0645\u0644 \u0639\u0644\u0649 \u0639\u0646\u0627\u0635\u0631
+        \u0627\u0644\u062A\u0631\u0634\u064A\u062D\u060C \u0648\u0642\u062F \u064A\u0633\u062A\u062F\u0639\u064A
+        \u0627\u0644\u0641\u062D\u0635 \u0623\u0648 \u0627\u0644\u0627\u0633\u062A\u0628\u062F\u0627\u0644
+        \u0648\u0641\u0642 \u0625\u062C\u0631\u0627\u0621\u0627\u062A \u0627\u0644\u0635\u064A\u0627\u0646\u0629
+        \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629"
+      arabicNarration: {fileID: 8300000, guid: d168a56c3cbdbbb438668e10d186a938, type: 3}
       extraDelay: 0.5
     tooltips:
     - {fileID: 103583083}
     - {fileID: 857888993}
     - {fileID: 216649175}
     tooltipGap: 1.5
-  - partName: Main Storage Tank
+  - partName: Teleport_6
     target: {fileID: 295863560}
     reachDistance: 1.5
     pathStyle: 1
@@ -146230,30 +146239,37 @@ MonoBehaviour:
     subtitles:
     - text: This is the main storage tank.
       narration: {fileID: 0}
-      arabicText: "\u0647\u0630\u0627 \u0647\u0648 \u062E\u0632\u0627\u0646 \u0627\u0644\u062A\u062E\u0632\u064A\u0646
-        \u0627\u0644\u0631\u0626\u064A\u0633\u064A."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: The manway is the access point for inspection and cleaning.
-      narration: {fileID: 0}
-      arabicText: "\u0641\u062A\u062D\u0629 \u0627\u0644\u062F\u062E\u0648\u0644
-        \u0647\u064A \u0646\u0642\u0637\u0629 \u0627\u0644\u0648\u0635\u0648\u0644
-        \u0644\u0644\u0641\u062D\u0635 \u0648\u0627\u0644\u062A\u0646\u0638\u064A\u0641."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: A butterfly valve at the base opens or closes the line.
-      narration: {fileID: 0}
-      arabicText: "\u064A\u0641\u062A\u062D \u0635\u0645\u0627\u0645 \u0627\u0644\u0641\u0631\u0627\u0634\u0629
-        \u0627\u0644\u0645\u0648\u062C\u0648\u062F \u0639\u0646\u062F \u0627\u0644\u0642\u0627\u0639\u062F\u0629
-        \u0627\u0644\u062E\u0637 \u0623\u0648 \u064A\u063A\u0644\u0642\u0647."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u0628\u0639\u062F \u0627\u062C\u062A\u064A\u0627\u0632 \u0645\u0631\u0627\u062D\u0644
+        \u0627\u0644\u0641\u0635\u0644 \u0648\u0627\u0644\u062A\u0631\u0634\u064A\u062D\u060C
+        \u062A\u0635\u0644 \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629
+        \u0625\u0644\u0649 \u062E\u0632\u0627\u0646 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629 Treated Water Tank.\n\u062A\u062A\u0645\u062B\u0644
+        \u0627\u0644\u0648\u0638\u064A\u0641\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629
+        \u0644\u0647\u0630\u0627 \u0627\u0644\u062E\u0632\u0627\u0646 \u0641\u064A
+        \u062A\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u062A\u064A
+        \u0627\u062C\u062A\u0627\u0632\u062A \u0645\u0631\u0627\u062D\u0644 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629\u060C
+        \u0648\u062A\u0648\u0641\u064A\u0631 \u0645\u0635\u062F\u0631 \u062A\u063A\u0630\u064A\u0629
+        \u0645\u0633\u062A\u0642\u0631 \u0644\u0645\u0646\u0638\u0648\u0645\u0629
+        \u0627\u0644\u0636\u062E \u0627\u0644\u062A\u0627\u0644\u064A\u0629.\n\u064A\u062A\u0645
+        \u0645\u062A\u0627\u0628\u0639\u0629 \u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u062F\u0627\u062E\u0644 \u0627\u0644\u062E\u0632\u0627\u0646\u060C \u0648\u0645\u0648\u0627\u0632\u0646\u0629
+        \u0627\u0644\u062A\u062F\u0641\u0642 \u0627\u0644\u062F\u0627\u062E\u0644
+        \u0645\u0639 \u0645\u0639\u062F\u0644 \u0627\u0644\u0633\u062D\u0628 \u0628\u0648\u0627\u0633\u0637\u0629
+        \u0627\u0644\u0645\u0636\u062E\u0627\u062A.\n\u0648\u062A\u064F\u0639\u062F
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0646\u0642\u0637\u0629
+        \u0627\u0646\u062A\u0642\u0627\u0644 \u0645\u0647\u0645\u0629 \u0628\u064A\u0646
+        \u0645\u0646\u0638\u0648\u0645\u0629 \u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u0645\u064A\u0627\u0647 \u0648\u0645\u0646\u0638\u0648\u0645\u0629
+        \u0636\u062E \u0627\u0644\u0645\u064A\u0627\u0647 \u0625\u0644\u0649 \u0622\u0628\u0627\u0631
+        \u0627\u0644\u062D\u0642\u0646"
+      arabicNarration: {fileID: 8300000, guid: b080bd56d2bd7344199bf43966d1980c, type: 3}
       extraDelay: 0.5
     tooltips:
     - {fileID: 1383052743}
     - {fileID: 1555766829}
     - {fileID: 1695659590}
     tooltipGap: 1.5
-  - partName: Inlet Manifold
+  - partName: Teleport_7
     target: {fileID: 171345381}
     reachDistance: 1.5
     pathStyle: 1
@@ -146264,33 +146280,44 @@ MonoBehaviour:
     - {fileID: 599782899}
     - {fileID: 484188647}
     subtitles:
-    - text: This is the inlet manifold.
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u0647\u0630\u0627 \u0647\u0648 \u0645\u0634\u0639\u0628 \u0627\u0644\u062F\u062E\u0648\u0644."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Several lines arrive here and join into one header pipe.
-      narration: {fileID: 0}
-      arabicText: "\u062A\u0635\u0644 \u0639\u062F\u0629 \u062E\u0637\u0648\u0637
-        \u0625\u0644\u0649 \u0647\u0646\u0627 \u0648\u062A\u062A\u062C\u0645\u0639
-        \u0641\u064A \u0623\u0646\u0628\u0648\u0628 \u0631\u0626\u064A\u0633\u064A
-        \u0648\u0627\u062D\u062F."
-      arabicNarration: {fileID: 0}
-      extraDelay: 0.5
-    - text: Gate valves isolate the lines when work is needed.
-      narration: {fileID: 0}
-      arabicText: "\u062A\u0639\u0632\u0644 \u0627\u0644\u0635\u0645\u0627\u0645\u0627\u062A
-        \u0627\u0644\u0628\u0648\u0627\u0628\u064A\u0629 \u0627\u0644\u062E\u0637\u0648\u0637
-        \u0639\u0646\u062F \u0627\u0644\u062D\u0627\u062C\u0629 \u0625\u0644\u0649
-        \u0627\u0644\u0639\u0645\u0644."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u0628\u0639\u062F \u062A\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629\u060C \u062A\u0628\u062F\u0623
+        \u0645\u0631\u062D\u0644\u0629 \u0627\u0644\u0636\u062E \u062A\u0645\u0647\u064A\u062F\u0627\u064B
+        \u0644\u0625\u0639\u0627\u062F\u0629 \u062D\u0642\u0646\u0647\u0627 \u0641\u064A
+        \u0627\u0644\u0622\u0628\u0627\u0631.\n\u062A\u0628\u062F\u0623 \u0647\u0630\u0647
+        \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645
+        \u0645\u0636\u062E\u0627\u062A Booster Pumps\u060C \u0648\u0627\u0644\u062A\u064A
+        \u062A\u0639\u0645\u0644 \u0639\u0644\u0649 \u062A\u0648\u0641\u064A\u0631
+        \u0638\u0631\u0648\u0641 \u0633\u062D\u0628 \u0648\u0636\u063A\u0637 \u0645\u0646\u0627\u0633\u0628\u0629
+        \u0644\u0645\u0636\u062E\u0627\u062A \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0639\u0627\u0644\u064A.\n\u0628\u0639\u062F
+        \u0630\u0644\u0643 \u062A\u0646\u062A\u0642\u0644 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0625\u0644\u0649 \u0645\u0636\u062E\u0627\u062A Reinjection Pumps\u060C
+        \u0627\u0644\u062A\u064A \u062A\u0642\u0648\u0645 \u0628\u0631\u0641\u0639
+        \u0636\u063A\u0637 \u0627\u0644\u0645\u064A\u0627\u0647 \u0625\u0644\u0649
+        \u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0645\u0637\u0644\u0648\u0628
+        \u0644\u0639\u0645\u0644\u064A\u0629 \u0627\u0644\u062D\u0642\u0646.\n\u0648\u062A\u062A\u0637\u0644\u0628
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0645\u062A\u0627\u0628\u0639\u0629
+        \u0645\u0633\u062A\u0645\u0631\u0629 \u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0636\u062E\u0627\u062A\u060C
+        \u0648\u0636\u063A\u0648\u0637 \u0627\u0644\u0633\u062D\u0628 \u0648\u0627\u0644\u0637\u0631\u062F\u060C
+        \u0648\u0645\u0639\u062F\u0644\u0627\u062A \u0627\u0644\u062A\u062F\u0641\u0642\u060C
+        \u0628\u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0645\u0631\u0627\u0642\u0628\u0629
+        \u062D\u062F\u0648\u062F \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u0648\u0627\u0644\u062D\u0645\u0627\u064A\u0629
+        \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0627\u0644\u0645\u0639\u062F\u0627\u062A.\n\u0648\u0645\u0646
+        \u062E\u0644\u0627\u0644 \u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0638\u0648\u0645\u0629
+        \u064A\u062A\u0645 \u062A\u062C\u0647\u064A\u0632 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629 \u0644\u0646\u0642\u0644\u0647\u0627
+        \u0625\u0644\u0649 \u0645\u062C\u0645\u0639 \u062A\u0648\u0632\u064A\u0639
+        \u062E\u0637\u0648\u0637 \u0627\u0644\u062D\u0642\u0646.\n"
+      arabicNarration: {fileID: 8300000, guid: 893156bff39e76b48b1167c130f6ca20, type: 3}
       extraDelay: 0.5
     tooltips:
     - {fileID: 338576578}
     - {fileID: 963001688}
     - {fileID: 1685839253}
     tooltipGap: 1.5
-  - partName: Dosing and Control
+  - partName: Teleport_8
     target: {fileID: 2067698293}
     reachDistance: 1.5
     pathStyle: 1
@@ -146301,26 +146328,143 @@ MonoBehaviour:
     - {fileID: 23202403}
     - {fileID: 762733683}
     subtitles:
-    - text: This is the dosing and control area, the last stop.
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u0647\u0630\u0647 \u0647\u064A \u0645\u0646\u0637\u0642\u0629
-        \u0627\u0644\u062D\u0642\u0646 \u0648\u0627\u0644\u062A\u062D\u0643\u0645\u060C
-        \u0627\u0644\u0645\u062D\u0637\u0629 \u0627\u0644\u0623\u062E\u064A\u0631\u0629."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u0646\u0635\u0644 \u0627\u0644\u0622\u0646 \u0625\u0644\u0649
+        \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0627\u0644\u0646\u0647\u0627\u0626\u064A\u0629
+        \u0645\u0646 \u0631\u062D\u0644\u0629 \u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u0645\u064A\u0627\u0647\u060C \u0648\u0647\u064A \u0645\u0631\u062D\u0644\u0629
+        \u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629
+        \u0625\u0644\u0649 \u0622\u0628\u0627\u0631 \u0627\u0644\u062D\u0642\u0646.\n\u062A\u0635\u0644
+        \u0627\u0644\u0645\u064A\u0627\u0647 \u0645\u0646 \u0645\u0636\u062E\u0627\u062A
+        \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0639\u0627\u0644\u064A \u0625\u0644\u0649
+        \u0645\u062C\u0645\u0639 \u0627\u0644\u062A\u0648\u0632\u064A\u0639 Injection
+        Manifold\u060C \u0648\u0627\u0644\u0630\u064A \u064A\u0639\u0645\u0644 \u0639\u0644\u0649
+        \u062A\u0648\u062C\u064A\u0647 \u0627\u0644\u062A\u062F\u0641\u0642 \u0625\u0644\u0649
+        \u062E\u0637\u0648\u0637 \u0627\u0644\u062D\u0642\u0646 \u0627\u0644\u0645\u0631\u062A\u0628\u0637\u0629
+        \u0628\u0627\u0644\u0622\u0628\u0627\u0631 \u0627\u0644\u0645\u062E\u062A\u0644\u0641\u0629.\n\u0648\u0645\u0646
+        \u062E\u0644\u0627\u0644 \u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0638\u0648\u0645\u0629
+        \u064A\u062A\u0645 \u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0648\u0641\u0642 \u0645\u0633\u0627\u0631\u0627\u062A \u0627\u0644\u062D\u0642\u0646
+        \u0627\u0644\u0645\u062D\u062F\u062F\u0629\u060C \u0645\u0639 \u0645\u062A\u0627\u0628\u0639\u0629
+        \u0645\u0639\u062F\u0644\u0627\u062A \u0627\u0644\u062A\u062F\u0641\u0642
+        \u0648\u0627\u0644\u0636\u063A\u0637 \u0644\u0643\u0644 \u062E\u0637 \u0623\u0648
+        \u0628\u0626\u0631 \u062D\u0633\u0628 \u0628\u064A\u0627\u0646\u0627\u062A
+        \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u062A\u0627\u062D\u0629.\n\u0648\u0628\u0630\u0644\u0643
+        \u0646\u0643\u0648\u0646 \u0642\u062F \u0627\u0633\u062A\u0639\u0631\u0636\u0646\u0627
+        \u0627\u0644\u0645\u0631\u0627\u062D\u0644 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629
+        \u0644\u0631\u062D\u0644\u0629 \u0627\u0644\u0645\u064A\u0627\u0647\u060C
+        \u0628\u062F\u0627\u064A\u0629 \u0645\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644
+        \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u0632\u064A\u062A\u064A\u0629
+        \u0648\u062A\u062C\u0645\u064A\u0639\u0647\u0627\u060C \u0645\u0631\u0648\u0631\u0627\u064B
+        \u0628\u0645\u0631\u0627\u062D\u0644 \u0627\u0644\u0641\u0635\u0644 \u0648\u0627\u0644\u062A\u0631\u0634\u064A\u062D
+        \u0648\u0627\u0644\u0636\u062E\u060C \u0648\u0635\u0648\u0644\u0627\u064B
+        \u0625\u0644\u0649 \u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629 \u0639\u0644\u0649 \u0622\u0628\u0627\u0631
+        \u0627\u0644\u062D\u0642\u0646"
+      arabicNarration: {fileID: 8300000, guid: aa25fa4720edd1444bad294ddbb34a57, type: 3}
       extraDelay: 0.5
-    - text: The dosing pumps add measured amounts of chemicals.
+    tooltips:
+    - {fileID: 273177829}
+    - {fileID: 1115632088}
+    - {fileID: 341797922}
+    tooltipGap: 1.5
+  - partName: Teleport_9
+    target: {fileID: 2067698293}
+    reachDistance: 1.5
+    pathStyle: 1
+    pathWidth: 0.35
+    pathPoints:
+    - {fileID: 1956695664}
+    - {fileID: 1848852492}
+    - {fileID: 23202403}
+    - {fileID: 762733683}
+    subtitles:
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u062A\u0636\u064A\u0641 \u0645\u0636\u062E\u0627\u062A \u0627\u0644\u062D\u0642\u0646
-        \u0643\u0645\u064A\u0627\u062A \u0645\u062D\u0633\u0648\u0628\u0629 \u0645\u0646
-        \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629."
-      arabicNarration: {fileID: 0}
+      arabicText: "\n\u0628\u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649
+        \u0645\u0633\u0627\u0631 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u060C \u062A\u062D\u062A\u0648\u064A
+        \u0627\u0644\u0645\u062D\u0637\u0629 \u0639\u0644\u0649 \u0645\u0646\u0638\u0648\u0645\u0629
+        \u0645\u062E\u0635\u0635\u0629 \u0644\u062A\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0632\u064A\u062A\u064A\u0629 \u0648\u0627\u0644\u0645\u062E\u0644\u0641\u0627\u062A
+        \u0627\u0644\u0646\u0627\u062A\u062C\u0629 \u0639\u0646 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A.\n\u064A\u062A\u0645
+        \u062A\u062C\u0645\u064A\u0639 \u0647\u0630\u0627 \u0627\u0644\u062A\u064A\u0627\u0631
+        \u062F\u0627\u062E\u0644 \u062E\u0632\u0627\u0646 Oily Waste Water Tank\u060C
+        \u0648\u0627\u0644\u0630\u064A \u064A\u062D\u062A\u0648\u064A \u0639\u0644\u0649
+        \u062E\u0644\u064A\u0637 \u0645\u0646 \u0627\u0644\u0632\u064A\u062A \u0648\u0627\u0644\u0645\u064A\u0627\u0647
+        \u0648\u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u0635\u0644\u0628\u0629
+        \u0648\u0627\u0644\u0631\u0648\u0627\u0633\u0628.\n\u0648\u0628\u062C\u0648\u0627\u0631
+        \u0627\u0644\u062E\u0632\u0627\u0646 \u062A\u0648\u062C\u062F \u062B\u0644\u0627\u062B
+        \u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0645\u0646 \u0627\u0644\u0645\u0636\u062E\u0627\u062A\u060C
+        \u0644\u0643\u0644 \u0645\u0646\u0647\u0627 \u0648\u0638\u064A\u0641\u0629
+        \u0648\u0645\u0633\u0627\u0631 \u0645\u062E\u062A\u0644\u0641.\n\u062A\u064F\u0633\u062A\u062E\u062F\u0645
+        \u0645\u0636\u062E\u0629 \u0627\u0644\u0632\u064A\u062A Oil Pump \u0644\u0646\u0642\u0644
+        \u0627\u0644\u0632\u064A\u062A \u0627\u0644\u0645\u0633\u062A\u0631\u062C\u0639
+        \u0625\u0644\u0649 \u0645\u0633\u0627\u0631 \u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u0632\u064A\u062A\u060C \u0628\u064A\u0646\u0645\u0627 \u062A\u0639\u0645\u0644
+        \u0645\u0636\u062E\u0629 \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u0632\u064A\u062A\u064A\u0629
+        Oily Water Pump \u0639\u0644\u0649 \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u064A\u0627\u0647
+        \u0627\u0644\u0632\u064A\u062A\u064A\u0629 \u0625\u0644\u0649 \u0645\u062F\u062E\u0644
+        \u0648\u062D\u062F\u0629 \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0623\u0648\u0644\u064A
+        CPI \u0644\u0625\u0639\u0627\u062F\u0629 \u0645\u0639\u0627\u0644\u062C\u062A\u0647\u0627.\n\u0623\u0645\u0627
+        \u0645\u0636\u062E\u0629 \u0627\u0644\u062D\u0645\u0623\u0629 Sludge Pump\u060C
+        \u0641\u062A\u064F\u0633\u062A\u062E\u062F\u0645 \u0644\u0646\u0642\u0644
+        \u0627\u0644\u0631\u0648\u0627\u0633\u0628 \u0648\u0627\u0644\u0645\u0648\u0627\u062F
+        \u0627\u0644\u0635\u0644\u0628\u0629 \u0627\u0644\u0645\u062A\u062C\u0645\u0639\u0629
+        \u0625\u0644\u0649 \u0646\u0638\u0627\u0645 \u0627\u0644\u062A\u0639\u0627\u0645\u0644
+        \u0645\u0639 \u0627\u0644\u062D\u0645\u0623\u0629.\n\u0648\u064A\u064F\u0639\u062F
+        \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0635\u062D\u064A\u062D \u0628\u064A\u0646
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u0633\u0627\u0631\u0627\u062A \u0623\u0645\u0631\u0627\u064B
+        \u0645\u0647\u0645\u0627\u064B \u0644\u0636\u0645\u0627\u0646 \u0627\u0644\u062A\u0639\u0627\u0645\u0644
+        \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0645\u0639 \u0643\u0644 \u0645\u0643\u0648\u0646\u060C
+        \u0648\u062A\u062C\u0646\u0628 \u0627\u062E\u062A\u0644\u0627\u0637 \u062A\u064A\u0627\u0631\u0627\u062A
+        \u0627\u0644\u0632\u064A\u062A \u0648\u0627\u0644\u0645\u064A\u0627\u0647
+        \u0648\u0627\u0644\u062D\u0645\u0623\u0629.\n\u0648\u0645\u0646 \u062E\u0644\u0627\u0644
+        \u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0638\u0648\u0645\u0629\u060C
+        \u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0631\u062C\u0627\u0639 \u0627\u0644\u0632\u064A\u062A\u060C
+        \u0648\u0625\u0639\u0627\u062F\u0629 \u0645\u0639\u0627\u0644\u062C\u0629
+        \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u0632\u064A\u062A\u064A\u0629\u060C
+        \u0648\u0627\u0644\u062A\u0639\u0627\u0645\u0644 \u0645\u0639 \u0627\u0644\u0631\u0648\u0627\u0633\u0628
+        \u0628\u0635\u0648\u0631\u0629 \u0645\u0646\u0641\u0635\u0644\u0629"
+      arabicNarration: {fileID: 8300000, guid: 24eadc8f3c1b2fc4f9d4fecfb0d92f47, type: 3}
       extraDelay: 0.5
-    - text: The control panels show the readings. Thank you for joining the tour.
+    tooltips:
+    - {fileID: 273177829}
+    - {fileID: 1115632088}
+    - {fileID: 341797922}
+    tooltipGap: 1.5
+  - partName: Teleport_10
+    target: {fileID: 2067698293}
+    reachDistance: 1.5
+    pathStyle: 1
+    pathWidth: 0.35
+    pathPoints:
+    - {fileID: 1956695664}
+    - {fileID: 1848852492}
+    - {fileID: 23202403}
+    - {fileID: 762733683}
+    subtitles:
+    - text: 
       narration: {fileID: 0}
-      arabicText: "\u062A\u0639\u0631\u0636 \u0644\u0648\u062D\u0627\u062A \u0627\u0644\u062A\u062D\u0643\u0645
-        \u0627\u0644\u0642\u0631\u0627\u0621\u0627\u062A. \u0634\u0643\u0631\u0627\u064B
-        \u0644\u0627\u0646\u0636\u0645\u0627\u0645\u0643 \u0625\u0644\u0649 \u0627\u0644\u062C\u0648\u0644\u0629."
-      arabicNarration: {fileID: 0}
+      arabicText: "\u0648\u0628\u0647\u0630\u0627 \u0646\u0643\u0648\u0646 \u0642\u062F
+        \u062A\u0639\u0631\u0641\u0646\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062A
+        \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u0644\u0644\u0645\u062D\u0637\u0629\u060C
+        \u0648\u0645\u0633\u0627\u0631 \u0645\u0639\u0627\u0644\u062C\u0629 \u0627\u0644\u0645\u064A\u0627\u0647\u060C
+        \u0648\u0645\u0646\u0638\u0648\u0645\u0629 \u0627\u0644\u0636\u062E \u0648\u0627\u0644\u062D\u0642\u0646\u060C
+        \u0628\u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0645\u0646\u0638\u0648\u0645\u0629
+        \u062A\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u064A\u0627\u0647 \u0627\u0644\u0632\u064A\u062A\u064A\u0629
+        \u0648\u0627\u0644\u0645\u062E\u0644\u0641\u0627\u062A.\n\u064A\u0645\u0643\u0646\u0643
+        \u0627\u0644\u0622\u0646 \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644
+        \u0625\u0644\u0649 \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A
+        \u0644\u0627\u0633\u062A\u0643\u0634\u0627\u0641 \u0627\u0644\u0645\u0639\u062F\u0627\u062A\u060C
+        \u0648\u0627\u0644\u062A\u0639\u0631\u0641 \u0639\u0644\u0649 \u0648\u0638\u0627\u0626\u0641\u0647\u0627\u060C
+        \u0648\u0645\u062A\u0627\u0628\u0639\u0629 \u0645\u0624\u0634\u0631\u0627\u062A
+        \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u060C \u0648\u0627\u0644\u062A\u062F\u0631\u0628
+        \u0639\u0644\u0649 \u0627\u0644\u062A\u0639\u0627\u0645\u0644 \u0645\u0639
+        \u0627\u0644\u062D\u0627\u0644\u0627\u062A \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u064A\u0629
+        \u0627\u0644\u0645\u062E\u062A\u0644\u0641\u0629"
+      arabicNarration: {fileID: 8300000, guid: 59549c0f68410ee4fb92c82d101468ec, type: 3}
       extraDelay: 0.5
     tooltips:
     - {fileID: 273177829}
