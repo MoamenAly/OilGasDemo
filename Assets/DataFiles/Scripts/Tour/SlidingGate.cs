@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public class SlidingGate : MonoBehaviour
 {
-    [SerializeField] private float targetLocalX = 28f;
+    [SerializeField] private float targetLocalX = 4f;
      public float duration = 4f;
     [SerializeField] private AudioClip slideClip;
 
