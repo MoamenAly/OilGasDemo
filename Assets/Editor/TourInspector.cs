@@ -120,6 +120,7 @@ public class TourDirectorEditor : Editor
         EditorGUILayout.PropertyField(part.FindPropertyRelative("subtitles"), new GUIContent("Subtitles (played first)"), true);
         EditorGUILayout.PropertyField(part.FindPropertyRelative("tooltips"), new GUIContent("Tooltips (one by one)"), true);
         EditorGUILayout.PropertyField(part.FindPropertyRelative("tooltipGap"));
+        EditorGUILayout.PropertyField(part.FindPropertyRelative("gatePanel"), new GUIContent("Gate Panel (replaces tooltips)", "Kiosk hologram shown after the subtitles instead of the tooltips. Its button opens the gate."));
     }
 
     private void DrawWidth(SerializedProperty width)

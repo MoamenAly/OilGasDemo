@@ -1,8 +1,6 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -38,14 +36,9 @@ public class WelcomeGate : MonoBehaviour
 
     public event Action Entered;
 
-    private readonly List<RaycastResult> hits = new List<RaycastResult>();
     private bool consumed;
     private Coroutine narrationRoutine;
-    private GameObject crosshairRoot;
-    private RectTransform crosshair;
-    private Image crosshairImage;
-    private Button aimed;
-    private PointerEventData pointer;
+    private TourCrosshair crosshair;
 
     private void Awake()
     {
@@ -70,7 +63,7 @@ public class WelcomeGate : MonoBehaviour
         }
 
         LockCursor();
-        BuildCrosshair();
+        crosshair = new TourCrosshair("Welcome Crosshair", crosshairSize, crosshairColor, crosshairHoverColor);
         PlayNarration(narrationDelay);
     }
 
@@ -83,8 +76,7 @@ public class WelcomeGate : MonoBehaviour
     {
         if (enterButton != null)
             enterButton.onClick.RemoveListener(Confirm);
-        if (crosshairRoot != null)
-            Destroy(crosshairRoot);
+        crosshair?.Destroy();
     }
 
     private void Update()
@@ -93,7 +85,7 @@ public class WelcomeGate : MonoBehaviour
             return;
 
         LockCursor();
-        UpdateAim();
+        Button aimed = crosshair != null && welcomeRoot != null ? crosshair.UpdateAim(welcomeRoot.transform) : null;
         if (Input.GetMouseButtonDown(0) && aimed != null && aimed.IsInteractable())
             aimed.onClick.Invoke();
         else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
@@ -106,9 +98,7 @@ public class WelcomeGate : MonoBehaviour
             return;
 
         consumed = true;
-        Aim(null);
-        if (crosshairRoot != null)
-            crosshairRoot.SetActive(false);
+        crosshair?.SetVisible(false);
         StopNarration();
         if (clickClip != null)
         {
@@ -120,97 +110,6 @@ public class WelcomeGate : MonoBehaviour
             welcomeRoot.SetActive(false);
 
         Entered?.Invoke();
-    }
-
-    // Finds the welcome button under the centre of the screen.
-    private void UpdateAim()
-    {
-        Button found = null;
-        if (EventSystem.current != null && welcomeRoot != null && welcomeRoot.activeInHierarchy)
-        {
-            pointer ??= new PointerEventData(EventSystem.current);
-            pointer.position = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-            hits.Clear();
-            EventSystem.current.RaycastAll(pointer, hits);
-            foreach (RaycastResult hit in hits)
-            {
-                Button button = hit.gameObject.GetComponentInParent<Button>();
-                if (button != null && button.transform.IsChildOf(welcomeRoot.transform))
-                {
-                    found = button;
-                    break;
-                }
-            }
-        }
-
-        Aim(found);
-    }
-
-    // Highlights the aimed button the same way the mouse pointer would.
-    private void Aim(Button button)
-    {
-        if (button == aimed)
-            return;
-
-        pointer ??= EventSystem.current != null ? new PointerEventData(EventSystem.current) : null;
-        if (aimed != null && pointer != null)
-            ExecuteEvents.Execute(aimed.gameObject, pointer, ExecuteEvents.pointerExitHandler);
-        aimed = button;
-        if (aimed != null && pointer != null)
-            ExecuteEvents.Execute(aimed.gameObject, pointer, ExecuteEvents.pointerEnterHandler);
-
-        if (crosshairImage != null)
-        {
-            crosshairImage.color = aimed != null ? crosshairHoverColor : crosshairColor;
-            crosshair.sizeDelta = Vector2.one * (aimed != null ? crosshairSize * 1.6f : crosshairSize);
-        }
-    }
-
-    private void BuildCrosshair()
-    {
-        crosshairRoot = new GameObject("Welcome Crosshair", typeof(Canvas), typeof(CanvasScaler));
-        Canvas canvas = crosshairRoot.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 100;
-        // Same size on any screen: the size is in pixels of a 1920 x 1080 screen.
-        CanvasScaler scaler = crosshairRoot.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 1f;
-
-        GameObject dot = new GameObject("Dot", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        dot.transform.SetParent(crosshairRoot.transform, false);
-        crosshair = dot.GetComponent<RectTransform>();
-        crosshair.anchorMin = crosshair.anchorMax = new Vector2(0.5f, 0.5f);
-        crosshair.sizeDelta = Vector2.one * crosshairSize;
-        crosshairImage = dot.GetComponent<Image>();
-        crosshairImage.sprite = CircleSprite();
-        crosshairImage.color = crosshairColor;
-        crosshairImage.raycastTarget = false;
-    }
-
-    private static Sprite CircleSprite()
-    {
-        const int size = 64;
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-        Color[] pixels = new Color[size * size];
-        float radius = size * 0.5f;
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                float distance = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(radius, radius));
-                // White dot with a soft dark ring so it reads on bright and dark backgrounds.
-                float dotAlpha = Mathf.Clamp01(radius * 0.62f - distance);
-                float ringAlpha = Mathf.Clamp01(radius - distance) * 0.45f;
-                float alpha = Mathf.Max(dotAlpha, ringAlpha);
-                pixels[y * size + x] = Color.Lerp(new Color(0f, 0f, 0f, alpha), new Color(1f, 1f, 1f, alpha), dotAlpha);
-            }
-        }
-
-        texture.SetPixels(pixels);
-        texture.Apply();
-        return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
     }
 
     // Switching language restarts the welcome in the new language.

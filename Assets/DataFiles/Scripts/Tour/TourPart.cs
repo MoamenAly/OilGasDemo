@@ -62,4 +62,7 @@ public class TourPart
 
     [Tooltip("Seconds between one tooltip and the next.")]
     public float tooltipGap = 1.5f;
+
+    [Tooltip("Optional kiosk hologram shown after the subtitles instead of the tooltips. The tour waits here until its button is pressed, which opens the gate. While any part has one, the gate stays shut after the welcome screen.")]
+    public KioskHologram gatePanel;
 }

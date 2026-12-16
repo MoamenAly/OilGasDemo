@@ -7,6 +7,7 @@ using UnityEngine.Serialization;
 
 /// <summary>
 /// Runs the tour: welcome, sliding gate, then for each part a guide arrow, narrated subtitles and tooltips one by one.
+/// A part with a Gate Panel shows that kiosk hologram instead of its tooltips, and its button opens the gate.
 /// </summary>
 // Runs first so the Arabic font is ready before any label shows text.
 [DefaultExecutionOrder(-100)]
@@ -19,6 +20,7 @@ public class TourDirector : MonoBehaviour
         Guide,
         Subtitles,
         Tooltips,
+        GatePanel,
         Done
     }
 
@@ -50,6 +52,14 @@ public class TourDirector : MonoBehaviour
     [SerializeField, Min(0.1f)] private float minimumSubtitleTime = 2.5f;
     [SerializeField, Min(0.01f)] private float subtitleFade = 0.3f;
 
+    [Header("Typewriter")]
+    [Tooltip("Type each subtitle letter by letter: English left to right, Arabic right to left.")]
+    [SerializeField] private bool typewriter = true;
+    [Tooltip("Typing ends at this share of the narration clip, so the text finishes a little before the voice.")]
+    [SerializeField, Range(0.3f, 1f)] private float typingShareOfNarration = 0.85f;
+    [Tooltip("Typing speed for lines that have no narration clip.")]
+    [SerializeField, Min(1f)] private float typingCharactersPerSecond = 30f;
+
     [Tooltip("Hide every part's target (the teleport) at the start, show only the current one together with its arrow, and hide it again when the player arrives.")]
     [SerializeField] private bool showTargetsInOrder = true;
     [SerializeField, Min(0.01f)] private float targetPopDuration = 0.5f;
@@ -60,6 +70,7 @@ public class TourDirector : MonoBehaviour
     private readonly Dictionary<Transform, Vector3> targetScales = new Dictionary<Transform, Vector3>();
     private int partIndex;
     private bool skipRequested;
+    private bool typing;
 
     public TourState State { get; private set; } = TourState.Welcome;
     public IReadOnlyList<TourPart> Parts => parts;
@@ -133,14 +144,28 @@ public class TourDirector : MonoBehaviour
         if (State != TourState.Welcome)
             return;
 
+        // The kiosk panel's button opens the gate later, so the player walks straight to the first stop.
+        if (gate == null || GateOpensFromPanel())
+        {
+            OnGateOpened();
+            return;
+        }
+
         State = TourState.Gate;
         if (locomotion != null)
             locomotion.SetLocked(true);
+        gate.Open(OnGateOpened);
+    }
 
-        if (gate != null)
-            gate.Open(OnGateOpened);
-        else
-            OnGateOpened();
+    private bool GateOpensFromPanel()
+    {
+        foreach (TourPart part in parts)
+        {
+            if (part != null && part.gatePanel != null)
+                return true;
+        }
+
+        return false;
     }
 
     private void OnGateOpened()
@@ -238,6 +263,17 @@ public class TourDirector : MonoBehaviour
         yield return FadeSubtitle(0f);
         ClearSubtitle();
 
+        if (part.gatePanel != null)
+            yield return RunGatePanel(part.gatePanel);
+        else
+            yield return ShowTooltips(part);
+
+        partIndex++;
+        BeginGuide();
+    }
+
+    private IEnumerator ShowTooltips(TourPart part)
+    {
         State = TourState.Tooltips;
         foreach (TourTooltip tooltip in part.tooltips)
         {
@@ -250,9 +286,30 @@ public class TourDirector : MonoBehaviour
 
             yield return Wait(part.tooltipGap);
         }
+    }
 
-        partIndex++;
-        BeginGuide();
+    // The hologram rises out of the kiosk and waits for its button; the button opens the gate.
+    private IEnumerator RunGatePanel(KioskHologram panel)
+    {
+        State = TourState.GatePanel;
+        bool pressed = false;
+        System.Action onPressed = () => pressed = true;
+        panel.Pressed += onPressed;
+        panel.Show();
+        while (!pressed)
+            yield return null;
+        panel.Pressed -= onPressed;
+
+        if (gate != null)
+        {
+            bool opened = false;
+            gate.Open(() => opened = true);
+            while (!opened)
+                yield return null;
+        }
+
+        while (panel.IsShown)
+            yield return null;
     }
 
     private IEnumerator PlaySubtitle(TourSubtitle subtitle)
@@ -274,17 +331,75 @@ public class TourDirector : MonoBehaviour
             }
         }
 
+        // The letters start appearing while the line fades in.
+        Coroutine typingRoutine = null;
+        int letters = HideLetters();
+        if (letters > 0)
+        {
+            float typingTime = narration != null
+                ? narration.length * typingShareOfNarration
+                : letters / typingCharactersPerSecond;
+            typingRoutine = StartCoroutine(TypeSubtitle(letters, Mathf.Min(typingTime, duration)));
+        }
+
         yield return FadeSubtitle(text.Length > 0 ? 1f : 0f);
         yield return Wait(duration + Mathf.Max(0f, subtitle.extraDelay));
+
+        if (typingRoutine != null)
+            StopCoroutine(typingRoutine);
+        ShowAllLetters();
 
         if (narrationSource != null)
             narrationSource.Stop();
     }
 
+    // Hides the subtitle's letters before the typewriter reveals them. Returns how many letters there are to type.
+    private int HideLetters()
+    {
+        if (!typewriter || subtitleLabel == null)
+            return 0;
+
+        subtitleLabel.maxVisibleCharacters = 0;
+        subtitleLabel.ForceMeshUpdate();
+        int letters = subtitleLabel.textInfo != null ? subtitleLabel.textInfo.characterCount : 0;
+        if (letters == 0)
+            ShowAllLetters();
+        return letters;
+    }
+
+    // Arabic is stored starting from its first (rightmost) letter, so revealing in order types it right to left.
+    private IEnumerator TypeSubtitle(int letters, float seconds)
+    {
+        typing = true;
+        float length = Mathf.Max(0.01f, seconds);
+        for (float elapsed = 0f; elapsed < length; elapsed += Time.deltaTime)
+        {
+            // The first click while typing shows the whole line; the next click skips it.
+            if (skipRequested)
+            {
+                skipRequested = false;
+                break;
+            }
+
+            subtitleLabel.maxVisibleCharacters = Mathf.CeilToInt(letters * (elapsed / length));
+            yield return null;
+        }
+
+        ShowAllLetters();
+    }
+
+    private void ShowAllLetters()
+    {
+        typing = false;
+        if (subtitleLabel != null)
+            subtitleLabel.maxVisibleCharacters = int.MaxValue;
+    }
+
     private IEnumerator Wait(float seconds)
     {
         skipRequested = false;
-        for (float elapsed = 0f; elapsed < seconds && !skipRequested; elapsed += Time.deltaTime)
+        // While a line is still typing, a click only finishes the typing (see TypeSubtitle).
+        for (float elapsed = 0f; elapsed < seconds && !(skipRequested && !typing); elapsed += Time.deltaTime)
             yield return null;
     }
 
@@ -302,6 +417,7 @@ public class TourDirector : MonoBehaviour
 
     private void ClearSubtitle()
     {
+        ShowAllLetters();
         if (subtitleLabel != null)
             subtitleLabel.text = string.Empty;
         if (subtitleGroup != null)
